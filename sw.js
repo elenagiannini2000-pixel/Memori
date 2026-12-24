@@ -1,7 +1,7 @@
 "use strict";
 const scopePath=new URL(self.registration.scope).pathname;
 const PREFIX="mimori-pwa:"+scopePath+":";
-const CACHE=PREFIX+"v10-1";
+const CACHE=PREFIX+"v10-2";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png",
  "./icon-512.png","./apple-touch-icon.png","./maskable-512.png"];
 self.addEventListener("install",event=>{
