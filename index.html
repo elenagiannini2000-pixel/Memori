@@ -2,10 +2,34 @@
 <html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101522"><title>MIMORI / Y2K</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#e8f5ff;background:radial-gradient(ellipse at 10% 0%,#304455,transparent 55%),radial-gradient(ellipse at 95% 55%,#292743,transparent 55%),#101522;font:15px system-ui,-apple-system,sans-serif;min-height:100vh}main{max-width:560px;margin:auto;padding:18px 14px max(28px,env(safe-area-inset-bottom))}header,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}.logo{font-size:32px;font-weight:950;letter-spacing:-2.5px;font-style:italic;background:linear-gradient(#fff 5%,#8ca9bc 35%,#263849 48%,#fff 55%,#8cb9d0 80%,#e1f6ff);color:transparent;background-clip:text;-webkit-background-clip:text;filter:drop-shadow(0 1px 1px #90b8ce)}.micro{font-size:10px;font-weight:750;letter-spacing:1.7px;color:#a6c4d5}.pill{border:1px solid #5b7182;border-radius:20px;padding:7px 10px;background:#1a2934;color:#d7e9f4;font-size:12px}button{font:inherit;cursor:pointer;touch-action:manipulation;color:inherit}button:focus-visible,input:focus-visible{outline:2px solid #d5ff54;outline-offset:3px}.shell{margin-top:16px;padding:10px;border-radius:32px;background:linear-gradient(135deg,#dcecf4,#607b91 14%,#273442 28%,#a7c7d7 44%,#4a6074 60%,#c7d8e6 77%,#354353 92%);border:1px solid #a6bdcd;box-shadow:0 12px 35px #0008,inset 0 2px 3px #fff9}.glass{position:relative;overflow:hidden;border:5px solid #101923;border-radius:24px;background:#142b37;box-shadow:0 0 0 1px #7395a6,inset 0 0 15px #000}canvas{display:block;width:100%;aspect-ratio:1.18;touch-action:manipulation}.hud{pointer-events:none;position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font:750 10px ui-monospace,monospace;letter-spacing:1px;color:#c5f8ff;text-shadow:0 1px 3px #001c29}.trim{display:flex;align-items:center;justify-content:space-between;padding:9px 10px 0;color:#152637;font-size:11px;font-weight:900;letter-spacing:2px}.led{width:9px;height:9px;background:#c9ff49;border-radius:50%;box-shadow:0 0 9px #baff40}.panel{margin-top:14px;padding:15px;border:1px solid #354c5d;background:linear-gradient(145deg,#202d3bdf,#17212ddf);border-radius:20px;box-shadow:inset 0 1px #ffffff12}h1,h2,p{margin:0}h1{font-size:25px}h2{font-size:17px;margin-bottom:8px}p{color:#c1d0dd;font-size:14px;line-height:1.45}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:12px}.stat label{display:flex;justify-content:space-between;font-size:12px;color:#c4d6e5}.track{height:6px;border-radius:10px;background:#344452;overflow:hidden;margin-top:5px}.fill{height:100%;border-radius:10px;background:linear-gradient(90deg,#50b7de,#bcf4e3);transition:width .5s}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}.btn{border:1px solid #496376;border-radius:13px;background:linear-gradient(#304557,#202e3d);padding:10px 5px;font-weight:700;font-size:13px}.btn:active{transform:scale(.97)}.icon{display:block;font-size:23px;margin-bottom:3px}.msg{margin-top:10px;border-radius:12px;background:#101b25;border:1px solid #304554;padding:10px;color:#d6e9f4;min-height:42px;font-size:14px}.tabs{display:flex;gap:6px;margin-top:14px}.tabs button{flex:1}.active{border-color:#b9f455;color:#d6ff8c}.primary{background:#c9f55e;color:#17220d;border:0;border-radius:12px;padding:11px;font-weight:800}.stack{display:grid;gap:8px;margin-top:10px}input,textarea{width:100%;background:#101b25;color:#eff8ff;border:1px solid #486174;border-radius:10px;padding:10px;font:inherit}.entry{padding:9px 0;border-bottom:1px solid #344757;font-size:14px}.entry:last-child{border:0}.gamebar{margin-top:10px}.gamebar p{margin-bottom:8px}.footer{text-align:center;margin-top:14px;color:#879eaf;font-size:11px}[hidden]{display:none!important}.sound{white-space:nowrap} .danger{color:#ffb6b6}
+
+/* Layered translucent panels and brushed-metal trim */
+body{background-image:radial-gradient(ellipse at 12% 0%,#3b586e 0%,transparent 42%),radial-gradient(ellipse at 95% 55%,#39345c 0%,transparent 50%),linear-gradient(145deg,#141c2c,#101522 60%,#1d2132)}
+.logo{letter-spacing:-2px;position:relative}
+.micro{letter-spacing:2px}
+.shell{position:relative;background:linear-gradient(125deg,#d9e8f4 0%,#71899d 12%,#334455 26%,#a4bfce 38%,#e0eaf2 43%,#556c7e 52%,#273748 68%,#9fb5cb 87%,#46596b);box-shadow:0 16px 40px #0009,inset 0 2px 3px #fff9}
+.glass{border-radius:24px;box-shadow:0 0 0 1px #91b4ca,inset 0 0 20px #000}
+.panel{background:linear-gradient(140deg,#293b4bde,#192430ef);border-color:#51687b;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;top:0;left:8%;width:35%;height:1px;background:linear-gradient(90deg,transparent,#b7f4ff,transparent)}
+.btn{background:linear-gradient(180deg,#41586d,#263647 49%,#213041 51%,#2d4051);box-shadow:inset 0 1px 1px #e0f6ff33,0 2px 0 #111b26}
+.btn:disabled{opacity:.52;cursor:default}
+.instrument{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+.instrument .pill{font-size:11px}
+.chatlog{max-height:210px;overflow:auto;display:grid;gap:8px;margin:12px 0}
+.bubble{padding:10px 12px;border-radius:14px;background:#273e51;font-size:14px;overflow-wrap:anywhere;white-space:pre-wrap}
+.bubble.me{background:#374a35;margin-left:20px}
+.bubble.pet{margin-right:20px}
+.bubble small{display:block;color:#aac6d5;font-size:10px;letter-spacing:1px;margin-bottom:3px}
+textarea{width:100%;min-height:70px;background:#101b25;color:#eff8ff;border:1px solid #486174;border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.actionProgress{margin-top:10px;padding:10px;background:#122536;border:1px solid #456274;border-radius:12px}
+.actionProgress .track{height:8px}
+.starDecor{color:#c1f5ff;text-shadow:0 0 9px #8cd9ff}
+@media(prefers-reduced-motion:reduce){.fill{transition:none}}
 </style></head><body><main>
 <header><div class="logo">MIMORI</div><button id="sound" class="pill sound" aria-pressed="false">🔇 Suono off</button></header>
-<div class="micro">VIRTUAL PET / Y2K INTERFACE · V2</div>
-<section class="shell"><div class="glass"><canvas id="scene" aria-label="Creatura animata e ambiente di gioco"></canvas><div class="hud"><span id="hudName">MOMO</span><span id="hudMood">● ONLINE</span></div></div><div class="trim"><span>MIMORI / 02</span><span class="led"></span></div></section>
+<div class="micro">VIRTUAL PET / Y2K INTERFACE · V3</div>
+<section class="shell"><div class="glass"><canvas id="scene" aria-label="Creatura animata e ambiente di gioco"></canvas><div class="hud"><span id="hudName">MOMO</span><span id="hudMood">● ONLINE</span></div></div><div class="trim"><span>MIMORI / 03</span><span class="starDecor">✦ · ◇ · ✧</span><span class="led"></span></div></section>
+<div class="instrument"><button class="pill" id="motion" aria-pressed="false">◈ Attiva movimento</button><button class="pill" id="calibrate" hidden>Centra</button><span class="micro" id="motionStatus">SENSORI OFF</span></div>
 <section class="panel"><div class="row"><h1 id="petName">Momo</h1><span class="micro" id="age">GIORNO 1</span></div><p id="trait">Curioso</p><div class="stats" id="stats"></div>
 <div class="actions">
 <button class="btn" data-act="feed"><span class="icon">🍙</span>Nutri</button>
@@ -14,9 +38,16 @@
 <button class="btn" data-act="explore"><span class="icon">◎</span>Esplora</button>
 <button class="btn" data-act="play"><span class="icon">🎮</span>Mini giochi</button>
 <button class="btn" data-act="talk"><span class="icon">◉</span>Parla</button>
-</div><div class="msg" id="msg" aria-live="polite">Mi muovo nella mia stanza. Tocca Nutri per vedere la mia reazione!</div>
+</div><div class="actionProgress" id="actionProgress" hidden><div class="row"><span id="actionLabel">Attività</span><span class="micro" id="actionTime"></span></div><div class="track"><div class="fill" id="actionFill"></div></div></div>
+<div class="msg" id="msg" aria-live="polite">Mi muovo nella mia stanza. Tocca Nutri per vedere la mia reazione!</div>
 <div class="gamebar" id="gamebar" hidden><h2 id="gameTitle"></h2><p id="gameHelp"></p><div class="stack" id="gameButtons"></div></div></section>
-<nav class="tabs"><button class="btn active" data-tab="diary">Diario</button><button class="btn" data-tab="friends">Incontri</button><button class="btn" data-tab="lab">Laboratorio</button></nav>
+<nav class="tabs"><button class="btn active" data-tab="diary">Diario</button><button class="btn" data-tab="friends">Incontri</button><button class="btn" data-tab="chat">Chat</button><button class="btn" data-tab="lab">Laboratorio</button></nav>
+<section id="chat" class="panel" hidden><h2>Parla con il tuo Mimori</h2>
+<p>Scrivigli qualcosa. Può ricordare il tuo nome e le preferenze. Prova anche «il tuo colore è viola» o «ti piace esplorare». I messaggi restano su questo browser.</p>
+<div class="chatlog" id="chatlog" aria-live="polite"></div>
+<form id="chatForm" class="stack"><textarea id="chatInput" maxlength="400" placeholder="Per esempio: mi piace il blu. Mi chiamo Elena."></textarea>
+<button class="primary" type="submit">Invia messaggio ✦</button></form>
+<p class="micro" style="margin-top:8px">Risposte locali basate su regole · nessun servizio IA esterno</p></section>
 <section id="diary" class="panel"><h2>Memoria</h2><div id="entries"></div></section>
 <section id="friends" class="panel" hidden><h2>Incontri</h2><p>Scambiatevi un codice della creatura. L’incontro viene registrato sul tuo telefono.</p><div class="stack"><button class="btn" id="export">Mostra codice</button><textarea id="code" placeholder="Incolla codice amico"></textarea><button class="primary" id="meet">Incontra</button><p id="friendList"></p></div></section>
 <section id="lab" class="panel" hidden><h2>Laboratorio</h2><p>Prova le assenze simulate e personalizza il nome.</p><div class="stack"><button class="btn" id="week">Avanza di 7 giorni</button><input id="rename" maxlength="24" aria-label="Nome creatura"><button class="btn" id="renameBtn">Salva nome</button><button class="btn" id="box">Apri una nuova blind box</button><div id="collection" class="stack"></div><button class="btn danger" id="reset">Ricomincia da zero</button></div></section>
@@ -27,6 +58,7 @@ const $=id=>document.getElementById(id), KEY="mimori-pocket-v1",DAY=86400000;
 function fresh(){let t=Date.now();return {id:globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+t,name:"Momo",born:t,last:t,offset:0,cared:t,values:[75,85,50,60],events:[{t,txt:"Sono nato. Questo è il mio primo ricordo."}],friends:{},plays:0,variant:0};}
 let s;try{s=JSON.parse(localStorage.getItem(KEY));if(!s||!Array.isArray(s.values)||!s.id) s=fresh();}catch(e){s=fresh();}
 s.cared??=s.last;s.friends??={};s.events??=[];s.variant??=0;
+s.chat??=[];s.facts??={likes:[],dislikes:[]};s.facts.likes??=[];s.facts.dislikes??=[];s.facts.petLikes??=[];s.cooldowns??={};s.action??=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){$("msg").textContent="Salvataggio locale non disponibile in questo browser.";}}
 const now=()=>Date.now()+s.offset,clamp=n=>Math.max(0,Math.min(100,n));
 function log(txt){s.events.unshift({t:now(),txt});s.events=s.events.slice(0,150);}
@@ -36,7 +68,36 @@ let a=Math.max(0,(s.last-s.cared)/DAY-.5),b=Math.max(0,(t-s.cared)/DAY-.5);
 s.values[2]=clamp(s.values[2]-(b-a)*5);
 if((t-s.cared)/DAY>=2&&!s.absenceLogged){log("Dopo un lungo riposo ho bisogno di ritrovare sicurezza.");s.absenceLogged=true;}s.last=t;}
 function msg(t){$("msg").textContent=t;}
-function render(){let v=s.values.map(Math.round);$("petName").textContent=s.name;$("hudName").textContent=s.name.toUpperCase();$("age").textContent="GIORNO "+(1+Math.floor(Math.max(0,now()-s.born)/DAY));
+const actionSpecs={
+ feed:{duration:12000,index:0,gain:22,label:"Sta mangiando"},
+ sleep:{duration:90000,index:1,gain:35,label:"Sta riposando"},
+ pet:{duration:4500,index:2,gain:1.5,label:"Riceve una carezza"},
+ explore:{duration:15000,index:3,gain:4,label:"Esplora la stanza"}
+};
+function advanceAction(){
+ let a=s.action;if(!a||!actionSpecs[a.kind])return;
+ let sp=actionSpecs[a.kind],real=Date.now(),fraction=Math.min(1,Math.max(0,(real-a.start)/sp.duration));
+ let delta=Math.max(0,fraction-(a.applied||0));
+ s.values[sp.index]=clamp(s.values[sp.index]+sp.gain*delta);a.applied=fraction;
+ if(fraction>=1){log(sp.label+" · attività completata.");s.cooldowns[a.kind]=real;s.action=null;msg("Attività completata.");}
+}
+function startAction(kind){
+ let sp=actionSpecs[kind],real=Date.now();advanceAction();
+ if(s.action){msg("Aspetta che finisca l’attività in corso.");return false;}
+ if(real-(s.cooldowns[kind]||0)<(kind==="pet"?12000:20000)){msg("Serve una breve pausa prima di ripetere l’attività.");return false;}
+ if((kind==="feed"&&s.values[0]>=95)||(kind==="sleep"&&s.values[1]>=95)){msg(kind==="feed"?"Sono già sazio.":"Ho già molta energia.");return false;}
+ s.action={kind,start:real,applied:0};s.cared=now();s.absenceLogged=false;
+ reactTo(kind);voice(kind);msg(sp.label+"…");render();return true;
+}
+function actionUI(){
+ advanceAction();let a=s.action,box=$("actionProgress");box.hidden=!a;
+ if(a){let sp=actionSpecs[a.kind],remaining=Math.max(0,sp.duration-(Date.now()-a.start));
+ $("actionLabel").textContent=sp.label;$("actionTime").textContent=Math.ceil(remaining/1000)+" s";
+ $("actionFill").style.width=(100*(a.applied||0))+"%";}
+ document.querySelectorAll("[data-act]").forEach(b=>{b.disabled=!!a&&!!actionSpecs[b.dataset.act];});
+}
+
+function render(){actionUI();let v=s.values.map(Math.round);$("petName").textContent=s.name;$("hudName").textContent=s.name.toUpperCase();$("age").textContent="GIORNO "+(1+Math.floor(Math.max(0,now()-s.born)/DAY));
 $("hudMood").textContent=v[0]<25?"● AFFAMATO":v[2]<35?"● CAUTO":"● ONLINE";
 $("trait").textContent=(s.plays>=4?"Amante dei giochi":"Curioso")+" · "+(v[2]<35?"Prudente":v[2]>=70?"Fiducioso":"In confidenza");
 $("stats").replaceChildren();["Sazietà","Energia","Fiducia","Curiosità"].forEach((n,i)=>{let el=document.createElement("div");el.className="stat";let label=document.createElement("label");label.textContent=n+"  "+v[i];let tr=document.createElement("div");tr.className="track";let f=document.createElement("div");f.className="fill";f.style.width=v[i]+"%";tr.append(f);el.append(label,tr);$("stats").append(el);});
@@ -48,6 +109,42 @@ async function audioReady(){if(!ac)ac=new (window.AudioContext||window.webkitAud
 function voice(kind){if(!audioOn||!buffer||!ac)return;try{if(source){source.onended=null;try{source.stop();}catch(e){}}let n=ac.createBufferSource(),g=ac.createGain();n.buffer=buffer;n.playbackRate.value=({feed:.92,pet:1.12,sleep:.75,explore:1.2,talk:1,game:1.08})[kind]||1;g.gain.value=.45;n.connect(g);g.connect(ac.destination);source=n;n.start(0,kind==="feed"||kind==="sleep"?3.33:0,.68);}catch(e){}}
 $("sound").onclick=async()=>{if(audioOn){audioOn=false;if(source)try{source.stop();}catch(e){}$("sound").textContent="🔇 Suono off";}else{try{await audioReady();audioOn=true;$("sound").textContent="🔊 Suono on";voice("talk");}catch(e){msg("Audio non disponibile su questo browser.");}}$("sound").setAttribute("aria-pressed",String(audioOn));};
 const canvas=$("scene"),ctx=canvas.getContext("2d");let W=400,H=340,lastFrame=0,t=0,px=0.5,py=.65,tx=.5,ty=.65,nextWander=0,face=1,react="",reactAt=0,game=null,paused=false;
+let sensorOn=false,baseline=null,tiltTarget=0,tilt=0,shakeAt=0,lastMotion=0,lastSensor=0;
+function orientation(e){
+ if(!sensorOn||e.gamma==null||e.beta==null)return;
+ lastSensor=Date.now();
+ if(!baseline)baseline={gamma:e.gamma,beta:e.beta};
+ let g=e.gamma-baseline.gamma,be=e.beta-baseline.beta;
+ let angle=screen.orientation?.angle||window.orientation||0;
+ let horizontal=angle===90?be:angle===270||angle===-90?-be:g;
+ tiltTarget=Math.max(-1,Math.min(1,horizontal/28));
+ $("motionStatus").textContent="SENSORI ON";
+}
+function motionEvent(e){
+ if(!sensorOn)return;let a=e.acceleration;if(!a||a.x==null)return;
+ let magnitude=Math.hypot(a.x||0,a.y||0,a.z||0);
+ if(magnitude>13&&Date.now()-lastMotion>1800&&!s.action){lastMotion=Date.now();shakeAt=t;reactTo("pet");voice("pet");msg("Ho sentito il movimento!");}
+}
+function stopSensors(){sensorOn=false;tiltTarget=0;baseline=null;
+ window.removeEventListener("deviceorientation",orientation);window.removeEventListener("devicemotion",motionEvent);
+ $("motion").textContent="◈ Attiva movimento";$("motion").setAttribute("aria-pressed","false");
+ $("calibrate").hidden=true;$("motionStatus").textContent="SENSORI OFF";}
+$("motion").onclick=async()=>{
+ if(sensorOn){stopSensors();return;}
+ if(!window.isSecureContext||!("DeviceOrientationEvent" in window)){msg("Sensori non disponibili. Usa Safari sul sito HTTPS.");return;}
+ try{
+ let O=window.DeviceOrientationEvent,M=window.DeviceMotionEvent;
+ // Both permission requests are initiated by this direct user gesture.
+ let requests=[];if(typeof O.requestPermission==="function")requests.push(O.requestPermission());
+ if(M&&typeof M.requestPermission==="function")requests.push(M.requestPermission());
+ let results=await Promise.all(requests);if(results.some(r=>r!=="granted")){msg("Permesso sensori non concesso.");return;}
+ sensorOn=true;baseline=null;lastSensor=Date.now();
+ window.addEventListener("deviceorientation",orientation);window.addEventListener("devicemotion",motionEvent);
+ $("motion").textContent="◈ Disattiva movimento";$("motion").setAttribute("aria-pressed","true");
+ $("calibrate").hidden=false;$("motionStatus").textContent="IN ATTESA";msg("Inclina il telefono lentamente. Premi Centra per ricalibrare.");
+ }catch(e){stopSensors();msg("Safari non ha concesso accesso ai sensori.");}
+};
+$("calibrate").onclick=()=>{baseline=null;tiltTarget=0;msg("Posizione di riferimento aggiornata.");};
 const stars=Array.from({length:34},(_,i)=>({x:((i*73+19)%397)/397,y:((i*47+11)%223)/340,p:i*1.7}));
 function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);if(!r.width)return;W=r.width;H=r.height;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}
 new ResizeObserver(resize).observe(canvas);resize();
@@ -57,40 +154,88 @@ function line(x,y,a,b,c,w=1){ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx
 function sparkle(x,y,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.moveTo(x,y-r);ctx.quadraticCurveTo(x+1,y-1,x+r,y);ctx.quadraticCurveTo(x+1,y+1,x,y+r);ctx.quadraticCurveTo(x-1,y+1,x-r,y);ctx.quadraticCurveTo(x-1,y-1,x,y-r);ctx.fill();}
 function reactTo(k){react=k;reactAt=t;}
 function draw(ms){requestAnimationFrame(draw);if(document.hidden)return;let dt=Math.min(.05,(ms-(lastFrame||ms))/1000);lastFrame=ms;t+=dt;
-if(t>nextWander&&!react&&!game){tx=.25+Math.random()*.5;ty=.58+Math.random()*.15;nextWander=t+2.5+Math.random()*3;}
+let tastes=(s.facts.petLikes||[]).join(" ").toLowerCase();
+ let explorer=/esplor|viagg|correre|avventur|moviment/.test(tastes);
+ let quiet=/dorm|riposo|tranquill|relax|calma/.test(tastes);
+ if(t>nextWander&&!react&&!game){tx=.25+Math.random()*.5;ty=.58+Math.random()*.15;nextWander=t+(quiet?5:explorer?1.5:2.5)+Math.random()*3;}
 let elapsed=t-reactAt;
-if(react&&elapsed>({feed:2.5,pet:2, sleep:4,explore:2,talk:1.7,game:1}[react]||2)){react="";tx=.5;ty=.65;}
+if(react&&!s.action&&elapsed>({feed:2.5,pet:2, sleep:4,explore:2,talk:1.7,game:1}[react]||2)){react="";tx=.5;ty=.65;}
 if(react==="feed"||react==="pet"||react==="sleep"){tx=.5;ty=.65;}
-face=tx>px+.015?1:tx<px-.015?-1:face;px+=(tx-px)*Math.min(1,dt*2);py+=(ty-py)*Math.min(1,dt*2);
+if(s.action){react=s.action.kind;reactAt=t-(Date.now()-s.action.start)/1000;elapsed=(Date.now()-s.action.start)/1000;}
+ else if(reactAt<0)reactAt=t;
+ tilt+=(tiltTarget-tilt)*Math.min(1,dt*3);
+ if(sensorOn&&!s.action&&!game){tx=.5+tilt*.31;ty=.66;}
+ face=tx>px+.015?1:tx<px-.015?-1:face;
+ let pace=quiet?.85:explorer?1.8:1.35;
+ px+=(tx-px)*Math.min(1,dt*pace);py+=(ty-py)*Math.min(1,dt*pace);
 ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,"#101a37");bg.addColorStop(.42,"#19536a");bg.addColorStop(.7,"#467c83");bg.addColorStop(1,"#122b45");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 let glow=ctx.createRadialGradient(W*.72,H*.24,1,W*.72,H*.24,W*.65);glow.addColorStop(0,"#82eaff55");glow.addColorStop(1,"#38a6e000");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
-let horizon=H*.55;ellipse(W*.78,H*.24,W*.085,W*.085,"#bbf3eb44");ctx.save();ctx.translate(W*.78,H*.24);ctx.rotate(-.27);ctx.beginPath();ctx.ellipse(0,0,W*.13,W*.025,0,0,Math.PI*2);ctx.strokeStyle="#c5f8ff88";ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
-for(let i=0;i<stars.length;i++){let q=stars[i],alpha=.3+.25*Math.sin(t*1.8+q.p);sparkle(q.x*W,q.y*H,1.5+(i%3)*.65,"rgba(190,245,255,"+alpha+")");}
+// Decorative stars and glints on the display.
+ for(let j=0;j<3;j++){let sx=W*[.12,.85,.68][j],sy=H*[.25,.39,.11][j],r=W*(.016+.005*Math.sin(t*1.5+j));
+ sparkle(sx,sy,r,"#e7fbffcc");sparkle(sx+r*1.4,sy+r*.8,r*.37,"#a8e8ff99");}
+ let horizon=H*.55;ellipse(W*.78,H*.24,W*.085,W*.085,"#bbf3eb44");ctx.save();ctx.translate(W*.78,H*.24);ctx.rotate(-.27);ctx.beginPath();ctx.ellipse(0,0,W*.13,W*.025,0,0,Math.PI*2);ctx.strokeStyle="#c5f8ff88";ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+// Distant orbital arcs and reflective, translucent structures.
+ ctx.save();ctx.translate(W*.19,H*.33);ctx.rotate(-.27);
+ for(let j=0;j<3;j++){ctx.beginPath();ctx.ellipse(0,0,W*(.18+j*.025),H*(.07+j*.012),0,.1,Math.PI*1.7);
+ ctx.strokeStyle=["#b8eaff55","#8ed8eb44","#bdb0ff44"][j];ctx.lineWidth=j===1?1.5:.7;ctx.stroke();}ctx.restore();
+ for(let side of [0,1]){let xx=side?W*.96:W*.04;
+ line(xx,H*.13,xx,H*.47,"#bdeeff55",1);
+ for(let j=0;j<6;j++)line(xx,H*(.17+j*.047),xx+(side?-1:1)*W*(j%2?.014:.028),H*(.17+j*.047),"#bdeeff77",1);}
+ for(let i=0;i<stars.length;i++){let q=stars[i],alpha=.3+.25*Math.sin(t*1.8+q.p);sparkle(q.x*W,q.y*H,1.5+(i%3)*.65,"rgba(190,245,255,"+alpha+")");}
 for(let i=-9;i<=9;i++)line(W*.5+i*W*.018,horizon,W*.5+i*W*.18,H,"#8cdeee48");
 for(let i=0;i<9;i++){let z=i/8,y=horizon+(H-horizon)*z*z;line(0,y,W,y,"#8cdeee55");}
-let x=px*W,y=py*H,scale=W/400,move=Math.sin(t*4)*2*scale,bob=Math.sin(t*3)*3*scale;
+// Glass platform with chrome rim beneath the creature.
+ let platX=W*.5,platY=H*.84;
+ let rim=ctx.createLinearGradient(0,platY-7,0,platY+9);rim.addColorStop(0,"#c0f6ff");rim.addColorStop(.4,"#5b8399");rim.addColorStop(.6,"#d9f9ff");rim.addColorStop(1,"#335873");
+ ellipse(platX,platY+3,W*.34,H*.035,rim);
+ ellipse(platX,platY,W*.34,H*.032,"#4f889c");
+ ellipse(platX,platY-1,W*.29,H*.022,"#8ac2cd66");
+ for(let j=0;j<3;j++){let sx=W*(.14+j*.34),sy=H*(.18+.08*(j%2));
+ sparkle(sx,sy,(4+2*Math.sin(t*1.7+j))*W/400,"#d1f6ffbb");}
+ let x=px*W,y=py*H,scale=W/400,move=Math.sin(t*4)*2*scale,bob=Math.sin(t*3)*3*scale;
 if(react==="sleep")bob=Math.sin(t*1.7)*1.5*scale;
 ellipse(x,y+47*scale,57*scale,10*scale,"#08192366");
-ctx.save();ctx.translate(x,y+bob);ctx.scale(scale,scale);ctx.rotate(Math.sin(t*2.2)*.025);
+ctx.save();ctx.translate(x,y+bob);ctx.scale(scale,scale);ctx.rotate(Math.sin(t*1.6)*.022+tilt*.10);
 if(react==="pet")ctx.rotate(Math.sin(elapsed*8)*.09);
 if(react==="explore")ctx.rotate(Math.sin(elapsed*5)*.11);
 let silver=grad(0,-2,67,[[0,"#f8fdff"],[.25,"#b8e3f3"],[.48,"#61859d"],[.57,"#e8fbff"],[.72,"#879cce"],[1,"#3d5874"]]);
-ellipse(-42,-23,14,30,silver,-.65);ellipse(42,-23,14,30,silver,.65);
-ellipse(-35,22,12,16,silver,-.8);ellipse(35,22,12,16,silver,.8);
-ellipse(-19,42+move,15,8,silver,-.15);ellipse(19,42-move,15,8,silver,.15);
-let body=grad(0,0,63, s.variant%3===1?[[0,"#fff"],[.28,"#c7afff"],[.52,"#725fad"],[.63,"#e4dcff"],[.8,"#9072cf"],[1,"#3b5277"]]:s.variant%3===2?[[0,"#fff"],[.3,"#ddff9a"],[.52,"#729c73"],[.65,"#e2ffd7"],[1,"#3b6669"]]:[[0,"#fff"],[.24,"#bceefa"],[.48,"#6b9db6"],[.58,"#e1fbff"],[.75,"#8e9dc9"],[1,"#375874"]]);
-ellipse(0,0,46,43,body);ellipse(-17,-24,14,5,"#ffffff68",-.35);
-let closed=react==="sleep"||(t%5.3>5.12);let eating=react==="feed"&&elapsed>.55&&elapsed<2.1;
+// Separate articulated ears, arms and feet.
+ for(let side of [-1,1]){
+ ctx.save();ctx.translate(side*31,-15);ctx.rotate(side*(.15*Math.sin(t*2.4+side)+tilt*.16));
+ ellipse(side*10,-10,13,28,silver,side*.56);
+ ellipse(side*11,-12,6,17,"#9cb9d599",side*.56);ctx.restore();
+ ctx.save();ctx.translate(side*34,13);ctx.rotate(side*.27*Math.sin(t*3+side));
+ ellipse(side*3,9,11,15,silver,-side*.5);ctx.restore();
+ ctx.save();ctx.translate(side*17,35);
+ let step=Math.abs(tx-px)>.015?1:.22;
+ ctx.rotate(side*.27*Math.sin(t*6)*step);
+ ellipse(0,8+side*move*.6,15,8,silver,side*.15);ctx.restore();
+ }
+// Soft contact shading under the translucent body.
+ ellipse(1,5,47,43,"#1b385555");
+ let body=grad(0,0,63, s.variant%3===1?[[0,"#fff"],[.28,"#c7afff"],[.52,"#725fad"],[.63,"#e4dcff"],[.8,"#9072cf"],[1,"#3b5277"]]:s.variant%3===2?[[0,"#fff"],[.3,"#ddff9a"],[.52,"#729c73"],[.65,"#e2ffd7"],[1,"#3b6669"]]:[[0,"#fff"],[.24,"#bceefa"],[.48,"#6b9db6"],[.58,"#e1fbff"],[.75,"#8e9dc9"],[1,"#375874"]]);
+ellipse(0,0,46,43,body);
+ ctx.save();ctx.beginPath();ctx.ellipse(0,0,46,43,0,0,Math.PI*2);ctx.clip();
+ let sheen=ctx.createLinearGradient(-40,-40,40,40);sheen.addColorStop(0,"#ffffff85");sheen.addColorStop(.38,"#ffffff00");sheen.addColorStop(.78,"#aeffff00");sheen.addColorStop(1,"#86eaff55");ctx.fillStyle=sheen;ctx.fillRect(-48,-45,96,90);
+ ctx.restore();ellipse(-17,-24,14,5,"#ffffff68",-.35);
+ ellipse(-23,-19,4,2,"#ffffff99",-.35);
+let closed=react==="sleep"||(t%5.3>5.12);let eating=react==="feed"&&elapsed>.55;
 if(closed){line(-23,-2,-11,0,"#20364a",3);line(11,0,23,-2,"#20364a",3);}
-else{for(let ex of [-17,17]){ellipse(ex,-3,8,11,"#162c40");ellipse(ex-2,-7,3,3,"#eaffff");ellipse(ex+2,1,1.4,1.4,"#83dffb");}}
+else{for(let ex of [-17,17]){let gaze=tilt*2+(face*.7);
+ ellipse(ex,-3,8,11,"#162c40");ellipse(ex-2+gaze,-7,3,3,"#eaffff");ellipse(ex+2+gaze,1,1.4,1.4,"#83dffb");}}
 ctx.strokeStyle="#294258";ctx.lineWidth=2.6;ctx.lineCap="round";
 if(eating)ellipse(0,15,7,3+Math.abs(Math.sin(t*15))*5,"#26394e");
 else{ctx.beginPath();ctx.arc(0,11,8,.15,Math.PI-.15);ctx.stroke();}
 if(react==="pet"){sparkle(-49,-45,8,"#c7ff60");sparkle(48,-39,6,"#a4f5ff");}
 if(react==="sleep"){ctx.fillStyle="#e1f7ff";ctx.font="bold 14px system-ui";ctx.fillText("z z",38,-42-Math.sin(t*3)*4);}
 ctx.restore();
-if(react==="feed"&&elapsed<1.6){let f=Math.min(1,elapsed/.85),fx=W*.5+(x-W*.5)*f,fy=H*.22+(y+12*scale-H*.22)*f;ellipse(fx,fy,10*scale,8*scale,"#f0e2ba");ellipse(fx,fy+4*scale,5*scale,3*scale,"#446c65");}
+if(react==="feed"&&elapsed<2.2){let f=Math.min(1,elapsed/.85),fx=W*.5+(x-W*.5)*f,fy=H*.22+(y+12*scale-H*.22)*f;ellipse(fx,fy,10*scale,8*scale,"#f0e2ba");ellipse(fx,fy+4*scale,5*scale,3*scale,"#446c65");}
 if(react==="explore"){sparkle(W*.18,H*.4,9,"#d1ff57");}
+ // Fine highlights on the screen glass.
+ let glassShine=ctx.createLinearGradient(0,0,W,H*.65);
+ glassShine.addColorStop(0,"#eaffff1c");glassShine.addColorStop(.28,"#eaffff00");glassShine.addColorStop(1,"#eaffff00");
+ ctx.fillStyle=glassShine;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#d1efff0b";for(let yy=3;yy<H;yy+=4)ctx.fillRect(0,yy,W,1);
 if(game){drawGame();}
 }
 requestAnimationFrame(draw);
@@ -122,20 +267,13 @@ function gameMenu(){game=null;$("gamebar").hidden=false;$("gameTitle").textConte
 function startGame(type){game={type,start:t,pos:0,ready:false,seq:Array.from({length:3},()=>Math.floor(Math.random()*3)),index:0};$("gameTitle").textContent=type==="timing"?"Precisione":"Memoria";$("gameHelp").textContent=type==="timing"?"Ferma il cursore nella zona verde toccando il display.":"Osserva i simboli sul display, poi ripetili.";let box=$("gameButtons");box.replaceChildren();
 if(type==="memory"){["●","◆","▲"].forEach((sym,i)=>{let b=document.createElement("button");b.className="btn";b.textContent=sym;b.onclick=()=>{if(!game||game.type!=="memory"||!game.ready)return;if(game.seq[game.index]!==i){finishGame(false);return;}game.index++;if(game.index===game.seq.length)finishGame(true);};box.append(b);});}
 let quit=document.createElement("button");quit.className="btn";quit.textContent="Esci dal gioco";quit.onclick=endPanel;box.append(quit);}
-let lastFeed=0;
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
-tick();let k=b.dataset.act;
-if(k==="play"){gameMenu();return;}endPanel();
-if(k==="feed"&&Date.now()-lastFeed<2600){msg("Aspetta che finisca di mangiare.");return;}
-if(k==="feed"&&s.values[0]>=98){reactTo("talk");voice("talk");msg("Sono già sazio!");return;}
-if(k==="feed"){lastFeed=Date.now();s.values[0]=clamp(s.values[0]+28);s.values[2]=clamp(s.values[2]+1);log("Ho ricevuto del cibo.");msg("Mmm! Sto mangiando.");}
-if(k==="pet"){s.values[2]=clamp(s.values[2]+(s.values[2]<45?2:3));log("Mi hai accarezzato.");msg("Che bello!");}
-if(k==="sleep"){s.values[1]=clamp(s.values[1]+24);log("Ho riposato.");msg("Faccio un pisolino…");}
-if(k==="explore"){s.values[3]=clamp(s.values[3]+6);s.values[1]=clamp(s.values[1]-7);log("Ho esplorato la stanza.");msg("Voglio vedere cosa c’è laggiù!");}
-if(k==="talk"){s.values[2]=clamp(s.values[2]+1);log("Abbiamo parlato con calma.");msg(s.values[2]<45?"Mi piace quando resti qui con me.":"Mi piace stare con te!");}
-s.cared=now();s.absenceLogged=false;reactTo(k);voice(k);render();
+ tick();let k=b.dataset.act;
+ if(k==="play"){gameMenu();return;}
+ if(k==="talk"){document.querySelector('[data-tab="chat"]').click();$("chat").scrollIntoView({behavior:"smooth",block:"start"});$("chatInput").focus({preventScroll:true});return;}
+ endPanel();if(actionSpecs[k])startAction(k);
 });
-document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["diary","friends","lab"].forEach(id=>$(id).hidden=id!==b.dataset.tab);document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));});
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["diary","friends","lab","chat"].forEach(id=>$(id).hidden=id!==b.dataset.tab);document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));});
 $("week").onclick=()=>{tick();s.offset+=7*DAY;tick();msg("Sette giorni simulati. La fiducia richiede tempo per recuperare.");render();};
 $("rename").value=s.name;$("renameBtn").onclick=()=>{let n=$("rename").value.trim();if(!n)return;s.name=n.slice(0,24);log("Ora mi chiamo "+s.name+".");render();msg("Nome salvato.");};
 $("export").onclick=()=>{$("code").value="M1."+btoa(unescape(encodeURIComponent(JSON.stringify({id:s.id,name:s.name}))));$("code").select();msg("Copia il codice e condividilo.");};
@@ -146,7 +284,41 @@ $("box").onclick=()=>{if(!confirm("Aprire una nuova blind box? La creatura attua
 let old={...s};delete old.collection;collection.push(old);s=fresh();s.variant=Math.floor(Math.random()*3);s.collection=collection;
 s.name=["Momo","Nix","Lumo"][s.variant];$("rename").value=s.name;reactTo("pet");voice("pet");msg("Blind box aperta! È nato "+s.name+".");render();renderCollection();};
 $("reset").onclick=()=>{if(!confirm("Cancellare creatura e collezione locali?"))return;s=fresh();collection=[];$("rename").value=s.name;render();renderCollection();msg("Nuova partita.");};
-tick();render();renderCollection();
-document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastFrame=0;tick();render();}});
-setInterval(()=>{if(!document.hidden){tick();render();}},60000);
+function showChat(){
+ let out=$("chatlog");out.replaceChildren();
+ let intro=document.createElement("div");intro.className="bubble pet";intro.textContent="Ciao! Puoi raccontarmi cosa ti piace.";out.append(intro);
+ s.chat.slice(-30).forEach(m=>{let b=document.createElement("div");b.className="bubble "+(m.who==="me"?"me":"pet");
+ let l=document.createElement("small");l.textContent=m.who==="me"?"TU":s.name.toUpperCase();b.append(l,document.createTextNode(m.text));out.append(b);});
+ out.scrollTop=out.scrollHeight;
+}
+function rememberChat(text){
+ let clean=text.trim(),low=clean.toLowerCase(),reply="";
+ let name=clean.match(/(?:mi chiamo|il mio nome è|chiamami)\s+([\p{L}][\p{L} '’-]{0,28})/iu);
+ let petLike=clean.match(/(?:ti piace|ti piacciono|a te piace|a te piacciono)\s+([^.!?;,]{1,60})/iu);
+ let suggestion=clean.match(/(?:il tuo colore preferito è|il tuo colore è)\s+([^.!?;,]{1,24})/iu);
+ let neg=clean.match(/(?:non mi piace|non mi piacciono|odio)\s+([^.!?;,]{1,60})/iu);
+ let like=clean.match(/(?:mi piace|mi piacciono|amo)\s+([^.!?;,]{1,60})/iu);
+ if(name){s.facts.owner=name[1].trim();reply="Piacere, "+s.facts.owner+"! Ricorderò il tuo nome.";}
+ else if(suggestion){let v=suggestion[1].trim().toLowerCase();let colors={blu:0,azzurro:0,viola:1,lilla:1,verde:2,lime:2};if(Object.hasOwn(colors,v)){s.variant=colors[v];reply="Adotterò questa tonalità: "+v+"!";log("Ho cambiato tonalità: "+v+".");}else{reply="Ricorderò il colore "+v+".";}s.facts.petColor=v;}
+ else if(petLike){let v=petLike[1].trim();s.facts.petLikes=[...new Set([...s.facts.petLikes,v])].slice(-12);reply="Terrò a mente "+v+". Mi incuriosisce!";
+ if(/esplor|viagg|correre|avventur/i.test(v)){s.values[3]=clamp(s.values[3]+3);reply="Mi piace esplorare di più!";log("Ho scoperto una passione per "+v+".");}
+ else if(/dorm|riposo|tranquill|relax/i.test(v)){reply="Mi piacciono i momenti tranquilli. Mi muoverò con calma.";log("Ho scoperto una preferenza per la calma.");}}
+ else if(neg){let v=neg[1].trim();s.facts.dislikes=[...new Set([...s.facts.dislikes,v])].slice(-12);reply="Ricorderò che non ti piace "+v+".";}
+ else if(like&&!low.includes("non mi piace")){let v=like[1].trim();s.facts.likes=[...new Set([...s.facts.likes,v])].slice(-12);reply="Ricorderò che ti piace "+v+".";}
+ else if(/ricordi|ricordi cosa|cosa mi piace|come mi chiamo|cosa sai/i.test(clean)){
+ reply=s.facts.owner?"Ti chiami "+s.facts.owner+". ":"";
+ if(s.facts.petLikes.length)reply+="Mi incuriosiscono "+s.facts.petLikes.join(", ")+". ";
+ if(s.facts.petColor)reply+="Il mio colore è "+s.facts.petColor+". ";
+ reply+=s.facts.likes.length?"Mi hai detto che ti piace "+s.facts.likes.join(", ")+". ":"Non mi hai ancora detto cosa ti piace. ";
+ if(s.facts.dislikes.length)reply+="Non ti piace "+s.facts.dislikes.join(", ")+".";
+ }else{reply="Ti ascolto"+(s.facts.owner?", "+s.facts.owner:"")+". Conservo il tuo messaggio nella chat.";}
+ return reply;
+}
+$("chatForm").onsubmit=e=>{e.preventDefault();let input=$("chatInput"),text=input.value.trim();if(!text)return;
+ let reply=rememberChat(text);s.chat.push({who:"me",text,t:now()},{who:"pet",text:reply,t:now()});s.chat=s.chat.slice(-100);
+ log("Abbiamo parlato in chat.");input.value="";showChat();reactTo("talk");voice("talk");render();};
+tick();render();renderCollection();showChat();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastFrame=0;tick();render();}else if(sensorOn){stopSensors();}});
+setInterval(()=>{if(!document.hidden){tick();if(s.action){actionUI();render();} }},1000);
+
 </script></body></html>
