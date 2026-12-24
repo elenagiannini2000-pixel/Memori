@@ -25,20 +25,63 @@ textarea{width:100%;min-height:70px;background:#101b25;color:#eff8ff;border:1px 
 .actionProgress .track{height:8px}
 .starDecor{color:#c1f5ff;text-shadow:0 0 9px #8cd9ff}
 @media(prefers-reduced-motion:reduce){.fill{transition:none}}
+/* Translucent collectible housing */
+:root{--skin:#f34d9f;--skin-light:#ffc9eb}
+.deviceStage{position:relative;width:min(100%,440px);aspect-ratio:400/420;margin:6px auto 0;filter:drop-shadow(0 13px 15px #0007)}
+#skinArt{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.deviceStage .glass{position:absolute;left:22.5%;top:33.8%;width:55%;height:37.5%;border:0;border-radius:12px;box-shadow:none;background:#142b37}
+.deviceStage canvas{width:100%;height:100%;aspect-ratio:auto;touch-action:none}
+.deviceStage .hud{font-size:clamp(6px,1.8vw,9px);top:5px;left:6px;right:6px;letter-spacing:.3px}
+.consolePad{position:absolute;left:32%;top:73%;width:19%;height:16%;touch-action:none}
+.padKey,.roundKey{position:absolute;border:1px solid #273c50;color:#203347;background:linear-gradient(145deg,#fff 0%,var(--skin-light) 27%,var(--skin) 52%,#657e94 75%,#ecf8ff 100%);box-shadow:inset 0 1px 2px #fff9,0 2px 2px #253c5499;font-weight:900;padding:0;touch-action:none;user-select:none;-webkit-user-select:none}
+.padKey{width:34%;height:36%;border-radius:5px;font-size:clamp(9px,2.4vw,14px)}
+.padKey[data-dir=up]{left:33%;top:0}.padKey[data-dir=down]{left:33%;bottom:0}.padKey[data-dir=left]{left:0;top:32%}.padKey[data-dir=right]{right:0;top:32%}
+.roundKey{top:77%;width:9%;aspect-ratio:1;border-radius:50%;font-size:clamp(10px,3vw,16px)}
+#keyA{left:58%}#keyB{left:69%}
+.padKey:active,.roundKey:active,.pressed{filter:brightness(.78);transform:translateY(2px);box-shadow:none}
+.instrument{justify-content:center}.deviceCaption{text-align:center;margin:0 auto 6px;color:var(--skin-light);font-weight:800;letter-spacing:1.6px;font-size:11px}
+.proactive{margin-top:12px;padding:12px;border:1px solid var(--skin);border-radius:14px;background:linear-gradient(135deg,#253449,#182432)}
+.proactive .choices{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.choices button{padding:8px 11px}
+.actions .btn{min-height:44px;background:linear-gradient(150deg,#34485a,#203041);display:flex;gap:7px;align-items:center;justify-content:center;padding:8px 4px}
+.actions .icon{display:flex;margin:0;font-size:15px;color:var(--skin-light)}
+.actions svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tabs .btn{font-size:12px}
+.deviceStage.expanded{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;aspect-ratio:auto;margin:0;z-index:20;background:radial-gradient(ellipse at 30% 0%,#344b63,#101522 65%);filter:none}
+.expanded #skinArt{display:none}
+.expanded .glass{left:3%;top:10%;width:94%;height:61%;border:4px solid var(--skin);border-radius:22px}
+.expanded .consolePad{left:10%;top:76%;width:23%;height:18%}
+.expanded .roundKey{top:80%;width:13%;max-width:70px}
+.expanded #keyA{left:62%}.expanded #keyB{left:80%}
+.closeStage{display:none;position:absolute;right:12px;top:12px;z-index:2}
+.expanded .closeStage{display:block}
+@media(min-width:650px){.deviceStage{max-width:440px}}
+@media(prefers-reduced-motion:reduce){.deviceStage{filter:none}}
+
 </style></head><body><main>
 <header><div class="logo">MIMORI</div><button id="sound" class="pill sound" aria-pressed="false">🔇 Suono off</button></header>
-<div class="micro">VIRTUAL PET / Y2K INTERFACE · V3</div>
-<section class="shell"><div class="glass"><canvas id="scene" aria-label="Creatura animata e ambiente di gioco"></canvas><div class="hud"><span id="hudName">MOMO</span><span id="hudMood">● ONLINE</span></div></div><div class="trim"><span>MIMORI / 03</span><span class="starDecor">✦ · ◇ · ✧</span><span class="led"></span></div></section>
-<div class="instrument"><button class="pill" id="motion" aria-pressed="false">◈ Attiva movimento</button><button class="pill" id="calibrate" hidden>Centra</button><span class="micro" id="motionStatus">SENSORI OFF</span></div>
+<div class="micro">VIRTUAL PET / COLLECTOR SYSTEM · V4</div>
+<div class="deviceStage" id="deviceStage">
+ <div class="deviceCaption" id="skinLabel"></div>
+ <svg id="skinArt" viewBox="0 0 400 420" preserveAspectRatio="none" aria-hidden="true"></svg>
+ <div class="glass" id="screenGlass"><canvas id="scene" aria-label="Display interattivo di Mimori"></canvas><div class="hud"><span id="hudName">MOMO</span><span id="hudMood">● ONLINE</span></div></div>
+ <div class="consolePad" aria-label="Controlli direzionali">
+ <button class="padKey" data-dir="up" aria-label="Su">▲</button><button class="padKey" data-dir="down" aria-label="Giù">▼</button>
+ <button class="padKey" data-dir="left" aria-label="Sinistra">◀</button><button class="padKey" data-dir="right" aria-label="Destra">▶</button></div>
+ <button class="roundKey" id="keyA" aria-label="A · Interagisci">A</button><button class="roundKey" id="keyB" aria-label="B · Giochi">B</button>
+ <button class="pill closeStage" id="closeStage">Chiudi ×</button>
+ </div>
+ <div class="instrument"><button class="pill" id="expand">▣ Schermo grande</button><button class="pill" id="quickShare">Condividi gioco</button><button class="pill" id="quickInvite">Invita Mimori</button></div>
+ <div class="instrument"><button class="pill" id="motion" aria-pressed="false">◈ Attiva movimento</button><button class="pill" id="calibrate" hidden>Centra</button><span class="micro" id="motionStatus">SENSORI OFF</span></div>
 <section class="panel"><div class="row"><h1 id="petName">Momo</h1><span class="micro" id="age">GIORNO 1</span></div><p id="trait">Curioso</p><div class="stats" id="stats"></div>
 <div class="actions">
-<button class="btn" data-act="feed"><span class="icon">🍙</span>Nutri</button>
-<button class="btn" data-act="pet"><span class="icon">✦</span>Accarezza</button>
-<button class="btn" data-act="sleep"><span class="icon">☾</span>Riposa</button>
-<button class="btn" data-act="explore"><span class="icon">◎</span>Esplora</button>
-<button class="btn" data-act="play"><span class="icon">🎮</span>Mini giochi</button>
-<button class="btn" data-act="talk"><span class="icon">◉</span>Parla</button>
+<button class="btn" data-act="feed"><span class="icon" aria-hidden="true">◇</span>Nutri</button>
+<button class="btn" data-act="pet"><span class="icon" aria-hidden="true">✧</span>Accarezza</button>
+<button class="btn" data-act="sleep"><span class="icon" aria-hidden="true">◐</span>Riposa</button>
+<button class="btn" data-act="explore"><span class="icon" aria-hidden="true">⌖</span>Esplora</button>
+<button class="btn" data-act="play"><span class="icon" aria-hidden="true">▣</span>Mini giochi</button>
+<button class="btn" data-act="talk"><span class="icon" aria-hidden="true">◈</span>Parla</button>
 </div><div class="actionProgress" id="actionProgress" hidden><div class="row"><span id="actionLabel">Attività</span><span class="micro" id="actionTime"></span></div><div class="track"><div class="fill" id="actionFill"></div></div></div>
+<div class="proactive" id="invite" hidden><div class="micro">MIMORI TI CERCA</div><p id="inviteText"></p><div class="choices" id="inviteChoices"></div></div>
 <div class="msg" id="msg" aria-live="polite">Mi muovo nella mia stanza. Tocca Nutri per vedere la mia reazione!</div>
 <div class="gamebar" id="gamebar" hidden><h2 id="gameTitle"></h2><p id="gameHelp"></p><div class="stack" id="gameButtons"></div></div></section>
 <nav class="tabs"><button class="btn active" data-tab="diary">Diario</button><button class="btn" data-tab="friends">Incontri</button><button class="btn" data-tab="chat">Chat</button><button class="btn" data-tab="lab">Laboratorio</button></nav>
@@ -49,16 +92,82 @@ textarea{width:100%;min-height:70px;background:#101b25;color:#eff8ff;border:1px 
 <button class="primary" type="submit">Invia messaggio ✦</button></form>
 <p class="micro" style="margin-top:8px">Risposte locali basate su regole · nessun servizio IA esterno</p></section>
 <section id="diary" class="panel"><h2>Memoria</h2><div id="entries"></div></section>
-<section id="friends" class="panel" hidden><h2>Incontri</h2><p>Scambiatevi un codice della creatura. L’incontro viene registrato sul tuo telefono.</p><div class="stack"><button class="btn" id="export">Mostra codice</button><textarea id="code" placeholder="Incolla codice amico"></textarea><button class="primary" id="meet">Incontra</button><p id="friendList"></p></div></section>
+<section class="panel" id="sharing"><h2>Condividi MIMORI</h2>
+<p>Il gioco salva una collezione indipendente su ogni browser. Un invito condivide solo nome, forma e ID della creatura.</p>
+<div class="stack"><button class="btn" id="shareGame">Condividi il gioco</button>
+<button class="btn" id="sharePet">Invita la creatura attiva</button><button class="btn" id="newLocal">Nuova creatura su questo browser</button></div>
+<div class="stack" id="shareFallback" hidden><label for="shareLink">Copia il link</label><input id="shareLink" readonly><button class="btn" id="hideShare">Chiudi</button></div>
+</section>
+<section class="panel" id="visitCard" hidden><h2>Invito ricevuto</h2><p id="visitName"></p>
+<div class="stack"><button class="primary" id="acceptVisit">Accetta visita</button><button class="btn" id="declineVisit">Rifiuta</button></div></section>
+<div class="instrument"><button class="pill" id="visitPlay" hidden>Gioca con l’ospite</button></div>
+<section id="friends" class="panel" hidden><h2>Incontri</h2><p>Incolla un link di invito per ricevere un ospite. Le visite funzionano tramite inviti condivisi e vengono salvate sul tuo browser.</p><div class="stack"><button class="btn" id="export">Mostra codice</button><textarea id="code" placeholder="Incolla codice amico"></textarea><button class="primary" id="meet">Incontra</button><p id="friendList"></p></div></section>
 <section id="lab" class="panel" hidden><h2>Laboratorio</h2><p>Prova le assenze simulate e personalizza il nome.</p><div class="stack"><button class="btn" id="week">Avanza di 7 giorni</button><input id="rename" maxlength="24" aria-label="Nome creatura"><button class="btn" id="renameBtn">Salva nome</button><button class="btn" id="box">Apri una nuova blind box</button><div id="collection" class="stack"></div><button class="btn danger" id="reset">Ricomincia da zero</button></div></section>
 <div class="footer">Salvataggio locale · Audio attivabile · MIMORI Y2K</div>
 </main><script>
 "use strict";
 const $=id=>document.getElementById(id), KEY="mimori-pocket-v1",DAY=86400000;
-function fresh(){let t=Date.now();return {id:globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+t,name:"Momo",born:t,last:t,offset:0,cared:t,values:[75,85,50,60],events:[{t,txt:"Sono nato. Questo è il mio primo ricordo."}],friends:{},plays:0,variant:0};}
+const skins=[
+ {name:"Star Pop",pet:"Piri",color:"#f34d9f",light:"#ffc9eb",dark:"#8a1859",sky:"#a855a5",floor:"#e391ca",shape:"M190 60 Q200 43 210 60 L259 111 Q265 118 278 119 L358 129 Q382 133 363 152 L307 205 Q301 212 304 226 L328 353 Q333 378 309 367 L213 326 Q200 320 187 326 L91 367 Q67 378 72 353 L96 226 Q99 212 93 205 L37 152 Q18 133 42 129 L122 119 Q135 118 141 111 Z"},
+ {name:"Flip Ice",pet:"Miu",color:"#44a7f2",light:"#bde8ff",dark:"#205b9a",sky:"#3876b8",floor:"#78c9e6",shape:"M89 119 Q60 121 53 153 L45 323 Q44 378 91 392 Q200 409 309 392 Q356 378 355 323 L347 153 Q340 121 311 119 Z"},
+ {name:"Butterfly UV",pet:"Luma",color:"#a368ee",light:"#e4caff",dark:"#573092",sky:"#7957b2",floor:"#b397df",shape:"M199 119 Q168 74 105 67 Q40 52 24 104 Q10 157 74 215 Q21 234 28 296 Q36 351 112 344 Q159 341 186 319 Q200 346 214 319 Q241 341 288 344 Q364 351 372 296 Q379 234 326 215 Q390 157 376 104 Q360 52 295 67 Q232 74 201 119 Z"},
+ {name:"Liquid Chrome",pet:"Dori",color:"#62d6e5",light:"#d7ffff",dark:"#47778e",sky:"#286d9c",floor:"#66c5cb",shape:"M48 157 Q66 110 128 103 Q188 76 251 98 Q334 104 357 162 Q382 208 357 283 Q345 337 290 357 Q241 379 194 365 Q141 351 99 365 Q46 369 32 310 Q14 240 48 157 Z"},
+ {name:"Cyber Lime",pet:"Rexi",color:"#9ad522",light:"#eaff9b",dark:"#4c791b",sky:"#507b48",floor:"#a4c96e",shape:"M100 78 Q55 78 46 121 L35 318 Q31 374 83 389 Q200 410 317 389 Q369 374 365 318 L354 121 Q345 78 300 78 Z"},
+ {name:"Pearl Heart",pet:"Puffi",color:"#ec92d4",light:"#ffe5fa",dark:"#a44e9c",sky:"#9367b2",floor:"#e7a5d7",shape:"M200 105 Q159 58 99 72 Q32 84 26 151 Q18 221 76 284 L184 387 Q200 402 216 387 L324 284 Q382 221 374 151 Q368 84 301 72 Q241 58 200 105 Z"}
+];
+function skinIndex(p=s){return Number.isInteger(p.skin)&&p.skin>=0&&p.skin<skins.length?p.skin:0;}
+function shellMarkup(i){
+ let k=skins[i],path=k.shape;
+ let wings=i===2?'<path d="M75 111 Q120 83 157 145 Q112 152 75 111 M325 111 Q280 83 243 145 Q288 152 325 111 M54 271 Q90 239 122 267 Q97 312 54 271 M346 271 Q310 239 278 267 Q303 312 346 271" fill="url(#holo)" stroke="#ffffff99" stroke-width="2"/>':'';
+ let lid=i===1?'<rect x="111" y="46" width="178" height="70" rx="26" fill="url(#plastic)" stroke="url(#metal)" stroke-width="5"/><rect x="126" y="57" width="148" height="46" rx="17" fill="url(#holo)" stroke="#ffffff88" stroke-width="2"/><rect x="151" y="108" width="98" height="15" rx="7" fill="url(#metal)"/>':'';
+ return `<defs>
+ <linearGradient id="metal" x1="0" y1="0" x2=".28" y2="1"><stop stop-color="#f8ffff"/><stop offset=".18" stop-color="#8fa9bd"/><stop offset=".37" stop-color="#324456"/><stop offset=".49" stop-color="#f6ffff"/><stop offset=".61" stop-color="#9bb6cb"/><stop offset=".78" stop-color="#455970"/><stop offset="1" stop-color="#ecf8ff"/></linearGradient>
+ <linearGradient id="plastic" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="${k.light}"/><stop offset=".23" stop-color="${k.color}"/><stop offset=".46" stop-color="${k.dark}"/><stop offset=".55" stop-color="${k.light}"/><stop offset=".73" stop-color="${k.color}"/><stop offset="1" stop-color="${k.dark}"/></linearGradient>
+ <linearGradient id="holo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#b5ecff"/><stop offset=".26" stop-color="#e7b5ff"/><stop offset=".49" stop-color="#fff5c3"/><stop offset=".71" stop-color="#88e8e4"/><stop offset="1" stop-color="${k.color}"/></linearGradient>
+ <clipPath id="bodyClip"><path d="${path}"/></clipPath>
+ </defs>
+ <g fill="none" stroke-linecap="round">
+ <path d="M200 65 Q186 46 157 42" stroke="#30455b" stroke-width="12"/>
+ <path d="M200 65 Q186 46 157 42" stroke="url(#metal)" stroke-width="8"/>
+ <ellipse cx="145" cy="36" rx="19" ry="12" transform="rotate(28 145 36)" stroke="url(#metal)" stroke-width="7"/>
+ <ellipse cx="121" cy="22" rx="23" ry="13" transform="rotate(32 121 22)" stroke="url(#metal)" stroke-width="8"/>
+ <path d="M105 10 Q84 -2 72 16 Q61 33 83 47 L95 53 Q109 59 117 44" stroke="#33465b" stroke-width="12"/>
+ <path d="M105 10 Q84 -2 72 16 Q61 33 83 47 L95 53 Q109 59 117 44" stroke="url(#metal)" stroke-width="9"/>
+ <path d="M103 10 L116 30" stroke="url(#metal)" stroke-width="8"/>
+ </g>
+ <path d="${path}" fill="url(#plastic)" stroke="#26364a" stroke-width="10" stroke-linejoin="round"/>
+ <path d="${path}" fill="url(#plastic)" stroke="url(#metal)" stroke-width="5" stroke-linejoin="round"/>
+ <g clip-path="url(#bodyClip)">
+ <g opacity=".33" fill="none" stroke="${k.light}" stroke-width="1.5">
+ <path d="M35 178 H70 L84 164 H111 M32 190 H64 L79 176 H109 M43 259 H68 L87 278 H114 M292 144 H326 L345 125 M294 274 H328 L347 255 H369 M107 347 H137 L149 334 H252 L265 347 H297"/>
+ <path d="M46 147 L64 141 H117 M283 141 H338 L359 149 M60 306 H102 L115 319 M286 319 L300 306 H340"/>
+ </g>
+ <path d="M35 142 Q123 75 211 93 Q145 96 87 160 Z" fill="#ffffff38"/>
+ <path d="M250 353 Q315 336 363 263 L370 285 Q320 359 259 375 Z" fill="url(#holo)" opacity=".38"/>
+ ${wings}
+ </g>
+ ${lid}
+ <rect x="81" y="128" width="238" height="181" rx="26" fill="url(#metal)" stroke="${k.dark}" stroke-width="3"/>
+ <rect x="86" y="133" width="228" height="171" rx="21" fill="#182334" stroke="#91a9bc" stroke-width="2"/>
+ <g fill="url(#metal)" stroke="${k.dark}" stroke-width="1.5">
+ <circle cx="68" cy="167" r="4"/><circle cx="332" cy="167" r="4"/>
+ <circle cx="70" cy="283" r="4"/><circle cx="330" cy="283" r="4"/>
+ </g>
+ <text x="200" y="382" text-anchor="middle" fill="${k.light}" font-size="9" font-weight="800" letter-spacing="3">MIMORI</text>`;
+}
+let drawnSkin=-1;
+function updateSkin(){
+ let i=skinIndex();if(i===drawnSkin)return;drawnSkin=i;
+ let art=$("skinArt");art.innerHTML=shellMarkup(i);
+ document.documentElement.style.setProperty("--skin",skins[i].color);
+ document.documentElement.style.setProperty("--skin-light",skins[i].light);
+ $("skinLabel").textContent=skins[i].name;
+}
+
+function fresh(){let t=Date.now(),k=Math.floor(Math.random()*skins.length);return {id:globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+t,name:skins[k].pet,born:t,last:t,offset:0,cared:t,values:[75,85,50,60],events:[{t,txt:"Sono nato. Questo è il mio primo ricordo."}],friends:{},plays:0,variant:k%3,skin:k};}
 let s;try{s=JSON.parse(localStorage.getItem(KEY));if(!s||!Array.isArray(s.values)||!s.id) s=fresh();}catch(e){s=fresh();}
 s.cared??=s.last;s.friends??={};s.events??=[];s.variant??=0;
-s.chat??=[];s.facts??={likes:[],dislikes:[]};s.facts.likes??=[];s.facts.dislikes??=[];s.facts.petLikes??=[];s.cooldowns??={};s.action??=null;
+s.skin??=[1,2,4][s.variant%3];s.chat??=[];s.facts??={likes:[],dislikes:[]};s.facts.likes??=[];s.facts.dislikes??=[];s.facts.petLikes??=[];s.cooldowns??={};s.action??=null;
 function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){$("msg").textContent="Salvataggio locale non disponibile in questo browser.";}}
 const now=()=>Date.now()+s.offset,clamp=n=>Math.max(0,Math.min(100,n));
 function log(txt){s.events.unshift({t:now(),txt});s.events=s.events.slice(0,150);}
@@ -97,7 +206,7 @@ function actionUI(){
  document.querySelectorAll("[data-act]").forEach(b=>{b.disabled=!!a&&!!actionSpecs[b.dataset.act];});
 }
 
-function render(){actionUI();let v=s.values.map(Math.round);$("petName").textContent=s.name;$("hudName").textContent=s.name.toUpperCase();$("age").textContent="GIORNO "+(1+Math.floor(Math.max(0,now()-s.born)/DAY));
+function render(){updateSkin();actionUI();let v=s.values.map(Math.round);$("petName").textContent=s.name;$("hudName").textContent=s.name.toUpperCase();$("age").textContent="GIORNO "+(1+Math.floor(Math.max(0,now()-s.born)/DAY));
 $("hudMood").textContent=v[0]<25?"● AFFAMATO":v[2]<35?"● CAUTO":"● ONLINE";
 $("trait").textContent=(s.plays>=4?"Amante dei giochi":"Curioso")+" · "+(v[2]<35?"Prudente":v[2]>=70?"Fiducioso":"In confidenza");
 $("stats").replaceChildren();["Sazietà","Energia","Fiducia","Curiosità"].forEach((n,i)=>{let el=document.createElement("div");el.className="stat";let label=document.createElement("label");label.textContent=n+"  "+v[i];let tr=document.createElement("div");tr.className="track";let f=document.createElement("div");f.className="fill";f.style.width=v[i]+"%";tr.append(f);el.append(label,tr);$("stats").append(el);});
@@ -108,24 +217,29 @@ const AUDIO="SUQzBAAAAAAAIlRTU0UAAAAOAAADTGF2ZjYxLjcuMTAzAAAAAAAAAAAAAAD/84TAAAA
 async function audioReady(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==="suspended")await ac.resume();if(!loadPromise){let raw=atob(AUDIO),arr=new Uint8Array(raw.length);for(let i=0;i<raw.length;i++)arr[i]=raw.charCodeAt(i);loadPromise=ac.decodeAudioData(arr.buffer).then(b=>buffer=b);}await loadPromise;}
 function voice(kind){if(!audioOn||!buffer||!ac)return;try{if(source){source.onended=null;try{source.stop();}catch(e){}}let n=ac.createBufferSource(),g=ac.createGain();n.buffer=buffer;n.playbackRate.value=({feed:.92,pet:1.12,sleep:.75,explore:1.2,talk:1,game:1.08})[kind]||1;g.gain.value=.45;n.connect(g);g.connect(ac.destination);source=n;n.start(0,kind==="feed"||kind==="sleep"?3.33:0,.68);}catch(e){}}
 $("sound").onclick=async()=>{if(audioOn){audioOn=false;if(source)try{source.stop();}catch(e){}$("sound").textContent="🔇 Suono off";}else{try{await audioReady();audioOn=true;$("sound").textContent="🔊 Suono on";voice("talk");}catch(e){msg("Audio non disponibile su questo browser.");}}$("sound").setAttribute("aria-pressed",String(audioOn));};
+const keys=new Set();let manualUntil=0,tiltY=0,tiltTargetY=0;
 const canvas=$("scene"),ctx=canvas.getContext("2d");let W=400,H=340,lastFrame=0,t=0,px=0.5,py=.65,tx=.5,ty=.65,nextWander=0,face=1,react="",reactAt=0,game=null,paused=false;
 let sensorOn=false,baseline=null,tiltTarget=0,tilt=0,shakeAt=0,lastMotion=0,lastSensor=0;
 function orientation(e){
  if(!sensorOn||e.gamma==null||e.beta==null)return;
  lastSensor=Date.now();
  if(!baseline)baseline={gamma:e.gamma,beta:e.beta};
- let g=e.gamma-baseline.gamma,be=e.beta-baseline.beta;
- let angle=screen.orientation?.angle||window.orientation||0;
- let horizontal=angle===90?be:angle===270||angle===-90?-be:g;
- tiltTarget=Math.max(-1,Math.min(1,horizontal/28));
- $("motionStatus").textContent="SENSORI ON";
+ const angle=((screen.orientation?.angle||window.orientation||0)%360+360)%360;
+ const wrap=n=>((n+540)%360)-180;
+ let g=wrap(e.gamma-baseline.gamma),b=wrap(e.beta-baseline.beta);
+ let rad=angle*Math.PI/180;
+ let horizontal=g*Math.cos(rad)+b*Math.sin(rad);
+ let vertical=b*Math.cos(rad)-g*Math.sin(rad);
+ const norm=n=>Math.abs(n)<2?0:Math.max(-1,Math.min(1,n/28));
+ tiltTarget=norm(horizontal);tiltTargetY=norm(vertical);
+ $("motionStatus").textContent="SENSORI ON · X/Y";
 }
 function motionEvent(e){
  if(!sensorOn)return;let a=e.acceleration;if(!a||a.x==null)return;
  let magnitude=Math.hypot(a.x||0,a.y||0,a.z||0);
  if(magnitude>13&&Date.now()-lastMotion>1800&&!s.action){lastMotion=Date.now();shakeAt=t;reactTo("pet");voice("pet");msg("Ho sentito il movimento!");}
 }
-function stopSensors(){sensorOn=false;tiltTarget=0;baseline=null;
+function stopSensors(){sensorOn=false;tiltTarget=0;tiltTargetY=0;baseline=null;
  window.removeEventListener("deviceorientation",orientation);window.removeEventListener("devicemotion",motionEvent);
  $("motion").textContent="◈ Attiva movimento";$("motion").setAttribute("aria-pressed","false");
  $("calibrate").hidden=true;$("motionStatus").textContent="SENSORI OFF";}
@@ -144,7 +258,7 @@ $("motion").onclick=async()=>{
  $("calibrate").hidden=false;$("motionStatus").textContent="IN ATTESA";msg("Inclina il telefono lentamente. Premi Centra per ricalibrare.");
  }catch(e){stopSensors();msg("Safari non ha concesso accesso ai sensori.");}
 };
-$("calibrate").onclick=()=>{baseline=null;tiltTarget=0;msg("Posizione di riferimento aggiornata.");};
+$("calibrate").onclick=()=>{baseline=null;tiltTarget=0;tiltTargetY=0;msg("Posizione di riferimento aggiornata.");};
 const stars=Array.from({length:34},(_,i)=>({x:((i*73+19)%397)/397,y:((i*47+11)%223)/340,p:i*1.7}));
 function resize(){let r=canvas.getBoundingClientRect(),d=Math.min(devicePixelRatio||1,2.5);if(!r.width)return;W=r.width;H=r.height;canvas.width=Math.round(W*d);canvas.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0);}
 new ResizeObserver(resize).observe(canvas);resize();
@@ -157,18 +271,25 @@ function draw(ms){requestAnimationFrame(draw);if(document.hidden)return;let dt=M
 let tastes=(s.facts.petLikes||[]).join(" ").toLowerCase();
  let explorer=/esplor|viagg|correre|avventur|moviment/.test(tastes);
  let quiet=/dorm|riposo|tranquill|relax|calma/.test(tastes);
- if(t>nextWander&&!react&&!game){tx=.25+Math.random()*.5;ty=.58+Math.random()*.15;nextWander=t+(quiet?5:explorer?1.5:2.5)+Math.random()*3;}
+ if(t>nextWander&&!react&&!game&&!sensorOn&&t>manualUntil&&keys.size===0){tx=.25+Math.random()*.5;ty=.58+Math.random()*.15;nextWander=t+(quiet?5:explorer?1.5:2.5)+Math.random()*3;}
 let elapsed=t-reactAt;
 if(react&&!s.action&&elapsed>({feed:2.5,pet:2, sleep:4,explore:2,talk:1.7,game:1}[react]||2)){react="";tx=.5;ty=.65;}
 if(react==="feed"||react==="pet"||react==="sleep"){tx=.5;ty=.65;}
 if(s.action){react=s.action.kind;reactAt=t-(Date.now()-s.action.start)/1000;elapsed=(Date.now()-s.action.start)/1000;}
  else if(reactAt<0)reactAt=t;
  tilt+=(tiltTarget-tilt)*Math.min(1,dt*3);
- if(sensorOn&&!s.action&&!game){tx=.5+tilt*.31;ty=.66;}
+ tiltY+=(tiltTargetY-tiltY)*Math.min(1,dt*3);
+ if(sensorOn&&!s.action&&keys.size===0&&t>manualUntil){tx=.5+tilt*.34;ty=.56+tiltY*.29;}
+ if(keys.size&&!s.action){
+  let dx=(keys.has("right")?1:0)-(keys.has("left")?1:0);
+  let dy=(keys.has("down")?1:0)-(keys.has("up")?1:0);
+  tx=Math.max(.12,Math.min(.88,tx+dx*dt*.55));
+  ty=Math.max(.25,Math.min(.82,ty+dy*dt*.65));manualUntil=t+2;
+ }
  face=tx>px+.015?1:tx<px-.015?-1:face;
  let pace=quiet?.85:explorer?1.8:1.35;
  px+=(tx-px)*Math.min(1,dt*pace);py+=(ty-py)*Math.min(1,dt*pace);
-ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,"#101a37");bg.addColorStop(.42,"#19536a");bg.addColorStop(.7,"#467c83");bg.addColorStop(1,"#122b45");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
+let theme=skins[skinIndex()];ctx.clearRect(0,0,W,H);let bg=ctx.createLinearGradient(0,0,W*.4,H);bg.addColorStop(0,"#101a37");bg.addColorStop(.42,theme.sky);bg.addColorStop(.7,theme.floor);bg.addColorStop(1,"#122b45");ctx.fillStyle=bg;ctx.fillRect(0,0,W,H);
 let glow=ctx.createRadialGradient(W*.72,H*.24,1,W*.72,H*.24,W*.65);glow.addColorStop(0,"#82eaff55");glow.addColorStop(1,"#38a6e000");ctx.fillStyle=glow;ctx.fillRect(0,0,W,H);
 // Decorative stars and glints on the display.
  for(let j=0;j<3;j++){let sx=W*[.12,.85,.68][j],sy=H*[.25,.39,.11][j],r=W*(.016+.005*Math.sin(t*1.5+j));
@@ -192,43 +313,13 @@ for(let i=0;i<9;i++){let z=i/8,y=horizon+(H-horizon)*z*z;line(0,y,W,y,"#8cdeee55
  ellipse(platX,platY-1,W*.29,H*.022,"#8ac2cd66");
  for(let j=0;j<3;j++){let sx=W*(.14+j*.34),sy=H*(.18+.08*(j%2));
  sparkle(sx,sy,(4+2*Math.sin(t*1.7+j))*W/400,"#d1f6ffbb");}
- let x=px*W,y=py*H,scale=W/400,move=Math.sin(t*4)*2*scale,bob=Math.sin(t*3)*3*scale;
-if(react==="sleep")bob=Math.sin(t*1.7)*1.5*scale;
-ellipse(x,y+47*scale,57*scale,10*scale,"#08192366");
-ctx.save();ctx.translate(x,y+bob);ctx.scale(scale,scale);ctx.rotate(Math.sin(t*1.6)*.022+tilt*.10);
-if(react==="pet")ctx.rotate(Math.sin(elapsed*8)*.09);
-if(react==="explore")ctx.rotate(Math.sin(elapsed*5)*.11);
-let silver=grad(0,-2,67,[[0,"#f8fdff"],[.25,"#b8e3f3"],[.48,"#61859d"],[.57,"#e8fbff"],[.72,"#879cce"],[1,"#3d5874"]]);
-// Separate articulated ears, arms and feet.
- for(let side of [-1,1]){
- ctx.save();ctx.translate(side*31,-15);ctx.rotate(side*(.15*Math.sin(t*2.4+side)+tilt*.16));
- ellipse(side*10,-10,13,28,silver,side*.56);
- ellipse(side*11,-12,6,17,"#9cb9d599",side*.56);ctx.restore();
- ctx.save();ctx.translate(side*34,13);ctx.rotate(side*.27*Math.sin(t*3+side));
- ellipse(side*3,9,11,15,silver,-side*.5);ctx.restore();
- ctx.save();ctx.translate(side*17,35);
- let step=Math.abs(tx-px)>.015?1:.22;
- ctx.rotate(side*.27*Math.sin(t*6)*step);
- ellipse(0,8+side*move*.6,15,8,silver,side*.15);ctx.restore();
+ let x=px*W,y=py*H,scale=Math.min(W/260,H/180);
+drawCreature(x,y,scale,elapsed);
+ if(visiting&&Date.now()<visiting.until&&!game){
+  let vx=W*(.75+Math.sin(t*1.6)*.035),vy=H*(.7+Math.sin(t*2)*.025);
+  drawCreature(vx,vy,scale*.65,elapsed,visiting.skin);
+  ctx.fillStyle="#fff";ctx.font="bold 9px system-ui";ctx.fillText(visiting.name,Math.min(W-40,vx-16),vy-scale*36);
  }
-// Soft contact shading under the translucent body.
- ellipse(1,5,47,43,"#1b385555");
- let body=grad(0,0,63, s.variant%3===1?[[0,"#fff"],[.28,"#c7afff"],[.52,"#725fad"],[.63,"#e4dcff"],[.8,"#9072cf"],[1,"#3b5277"]]:s.variant%3===2?[[0,"#fff"],[.3,"#ddff9a"],[.52,"#729c73"],[.65,"#e2ffd7"],[1,"#3b6669"]]:[[0,"#fff"],[.24,"#bceefa"],[.48,"#6b9db6"],[.58,"#e1fbff"],[.75,"#8e9dc9"],[1,"#375874"]]);
-ellipse(0,0,46,43,body);
- ctx.save();ctx.beginPath();ctx.ellipse(0,0,46,43,0,0,Math.PI*2);ctx.clip();
- let sheen=ctx.createLinearGradient(-40,-40,40,40);sheen.addColorStop(0,"#ffffff85");sheen.addColorStop(.38,"#ffffff00");sheen.addColorStop(.78,"#aeffff00");sheen.addColorStop(1,"#86eaff55");ctx.fillStyle=sheen;ctx.fillRect(-48,-45,96,90);
- ctx.restore();ellipse(-17,-24,14,5,"#ffffff68",-.35);
- ellipse(-23,-19,4,2,"#ffffff99",-.35);
-let closed=react==="sleep"||(t%5.3>5.12);let eating=react==="feed"&&elapsed>.55;
-if(closed){line(-23,-2,-11,0,"#20364a",3);line(11,0,23,-2,"#20364a",3);}
-else{for(let ex of [-17,17]){let gaze=tilt*2+(face*.7);
- ellipse(ex,-3,8,11,"#162c40");ellipse(ex-2+gaze,-7,3,3,"#eaffff");ellipse(ex+2+gaze,1,1.4,1.4,"#83dffb");}}
-ctx.strokeStyle="#294258";ctx.lineWidth=2.6;ctx.lineCap="round";
-if(eating)ellipse(0,15,7,3+Math.abs(Math.sin(t*15))*5,"#26394e");
-else{ctx.beginPath();ctx.arc(0,11,8,.15,Math.PI-.15);ctx.stroke();}
-if(react==="pet"){sparkle(-49,-45,8,"#c7ff60");sparkle(48,-39,6,"#a4f5ff");}
-if(react==="sleep"){ctx.fillStyle="#e1f7ff";ctx.font="bold 14px system-ui";ctx.fillText("z z",38,-42-Math.sin(t*3)*4);}
-ctx.restore();
 if(react==="feed"&&elapsed<2.2){let f=Math.min(1,elapsed/.85),fx=W*.5+(x-W*.5)*f,fy=H*.22+(y+12*scale-H*.22)*f;ellipse(fx,fy,10*scale,8*scale,"#f0e2ba");ellipse(fx,fy+4*scale,5*scale,3*scale,"#446c65");}
 if(react==="explore"){sparkle(W*.18,H*.4,9,"#d1ff57");}
  // Fine highlights on the screen glass.
@@ -238,8 +329,106 @@ if(react==="explore"){sparkle(W*.18,H*.4,9,"#d1ff57");}
  ctx.fillStyle="#d1efff0b";for(let yy=3;yy<H;yy+=4)ctx.fillRect(0,yy,W,1);
 if(game){drawGame();}
 }
+function pathFill(d,fill,stroke="#344b68",width=1.5){
+ let p=new Path2D(d);ctx.fillStyle=fill;ctx.fill(p);if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=width;ctx.lineJoin="round";ctx.stroke(p);}
+}
+function drawCreature(x,y,scale,elapsed,override=null){
+ let i=override===null?skinIndex():override,base=skins[i],tintMap={
+ blu:["#438bdf","#bce9ff","#24569b"],azzurro:["#44a7f2","#bde8ff","#205b9a"],
+ rosa:["#f34d9f","#ffc9eb","#8a1859"],viola:["#a368ee","#e4caff","#573092"],
+ lilla:["#bd91ef","#f0dbff","#7550a4"],verde:["#73bc38","#d4ffad","#42791d"],lime:["#9ad522","#eaff9b","#4c791b"]
+ },tint=override===null?tintMap[s.tint]:null,k=tint?{...base,color:tint[0],light:tint[1],dark:tint[2]}:base,moving=Math.hypot(tx-px,ty-py)>.014||keys.size>0;
+ let gait=t*(moving?8:3),walk=moving?1:.18,breath=Math.sin(t*2.5);
+ let bob=Math.abs(Math.sin(gait))*2.2*walk+breath*1.1;
+ let skin=grad(0,0,66,[[0,"#ffffff"],[.23,k.light],[.48,k.color],[.72,k.color],[1,k.dark]]);
+ let soft=grad(0,0,42,[[0,"#ffffff"],[.35,k.light],[.7,k.color],[1,k.dark]]);
+ let belly=grad(0,0,30,[[0,"#fff9ff"],[.65,k.light],[1,k.color]]);
+ ellipse(x,y+47*scale,50*scale,8*scale,"#16243e55");
+ ctx.save();ctx.translate(x,y-bob*scale);ctx.scale(scale,scale);
+ ctx.rotate(Math.sin(gait)*.025*walk+tilt*.075+(react==="pet"?Math.sin(t*7)*.07:0));
+ ctx.scale(1+breath*.008,1-breath*.012);
+ // Each species has its own articulated appendages and silhouette.
+ if(i===0){ // Star cat, curling tail
+  ctx.save();ctx.translate(30,18);ctx.rotate(Math.sin(t*3)*.14);
+  pathFill("M0 5 Q35 5 31 -15 Q28 -23 23 -16 Q23 -3 0 -3 Z",soft);ctx.restore();
+ }
+ if(i===1){ // Bunny ears
+  for(let side of [-1,1]){ctx.save();ctx.translate(side*20,-28);
+   ctx.rotate(side*(.14+Math.sin(t*2.7+side)*.12+tilt*.12));
+   ellipse(side*3,-21,10,26,skin,side*.12);ellipse(side*3,-22,5,17,k.light,side*.12);ctx.restore();}
+ }
+ if(i===2){ // Butterfly wings
+  for(let side of [-1,1]){ctx.save();ctx.translate(side*22,-4);ctx.rotate(side*Math.sin(t*5)*.12);
+   ctx.scale(side,1);
+   pathFill("M0 0 Q10 -39 31 -39 Q46 -24 22 -2 Q44 12 27 26 Q13 32 0 7 Z",skin,k.dark,2);
+   pathFill("M8 -3 Q20 -30 29 -29 Q33 -17 13 -4 Z",k.light,null);
+   pathFill("M9 7 Q23 8 26 19 Q17 22 9 10 Z",k.light,null);ctx.restore();}
+  for(let side of [-1,1]){ctx.save();ctx.translate(side*10,-27);ctx.rotate(side*Math.sin(t*2)*.09);
+   line(0,0,side*7,-15,k.dark,2);ellipse(side*7,-16,3.8,3.8,soft);ctx.restore();}
+ }
+ if(i===3){ // Dolphin tail
+  ctx.save();ctx.translate(31,13);ctx.rotate(Math.sin(t*4)*.24);
+  pathFill("M-2 0 Q15 -3 20 -14 Q25 -24 35 -24 Q35 -12 23 -8 Q37 -5 39 5 Q24 9 13 1 L0 7 Z",skin,k.dark);ctx.restore();
+  pathFill("M-9 -29 Q-2 -46 13 -46 L9 -27 Z",soft,k.dark);
+ }
+ if(i===4){ // Dino crest and tail
+  ctx.save();ctx.translate(30,18);ctx.rotate(Math.sin(t*3.5)*.17);
+  pathFill("M-3 -3 Q19 2 34 -10 Q29 13 0 11 Z",skin,k.dark);ctx.restore();
+  for(let j=0;j<3;j++){let xx=-20+j*17;pathFill(`M${xx-6} -27 L${xx} ${-43-j%2*4} L${xx+8} -26 Z`,soft,k.dark);}
+ }
+ if(i===5){ // Sheep drooping ears
+  for(let side of [-1,1]){ctx.save();ctx.translate(side*27,-17);ctx.rotate(side*Math.sin(t*2.2)*.12);
+   ellipse(side*9,8,10,19,soft,-side*.45);ctx.restore();}
+ }
+ if(i===0){for(let side of [-1,1]){ctx.save();ctx.translate(side*19,-24);ctx.rotate(side*Math.sin(t*2.2)*.07);
+  pathFill(`M-12 5 Q-11 -10 ${side*7} -22 Q14 -11 12 5 Z`,skin,k.dark);
+  pathFill(`M-5 1 L${side*5} -15 L7 1 Z`,k.light,null);ctx.restore();}}
+ // Arms / fins move at the shoulders.
+ for(let side of [-1,1]){ctx.save();ctx.translate(side*29,10);
+  let wave=react==="wave"&&side===1;
+  ctx.rotate(side*(Math.sin(gait+side)*.36*walk+(wave?-1.5+Math.sin(t*10)*.35:0)));
+  ellipse(side*4,7,i===3?7:9,i===3?15:13,soft,-side*.38);ctx.restore();}
+ // Feet or jelly tentacles.
+ let feet=i===2?2:i===5?4:2;
+ for(let j=0;j<feet;j++){let side=j%2?1:-1,xx=feet===4?(-23+j*15):side*15;
+  ctx.save();ctx.translate(xx,30);ctx.rotate(Math.sin(gait+j*Math.PI)*.34*walk);
+  ellipse(side*2,9,10,8,soft,side*.18);ctx.restore();}
+ let bodyPath=i===3?"M-43 0 Q-38 -32 -6 -35 Q27 -35 40 -8 Q53 13 27 30 Q1 43 -28 30 Q-43 20 -43 0 Z":
+ i===4?"M-36 8 Q-46 -15 -25 -29 Q-3 -43 24 -26 Q42 -18 41 6 Q45 31 16 34 Q-12 40 -32 28 Q-41 22 -36 8 Z":
+ i===5?"M-37 5 Q-43 -17 -28 -26 Q-18 -39 0 -34 Q19 -41 30 -25 Q45 -18 40 1 Q49 23 25 32 Q4 40 -19 33 Q-43 29 -37 5 Z":
+ "M-40 3 Q-40 -24 -20 -33 Q0 -42 22 -32 Q43 -23 42 3 Q46 27 25 34 Q0 42 -26 33 Q-44 25 -40 3 Z";
+ pathFill(bodyPath,skin,k.dark,1.8);
+ if(i===5){for(let j=0;j<5;j++)ellipse(-24+j*12,-28-Math.sin(j*.8)*4,8,7,soft);}
+ ellipse(0,19,22,12,belly);ellipse(-18,-23,10,3,"#ffffff80",-.35);
+ let closed=react==="sleep"||t%5.1>4.94,eating=react==="feed"&&elapsed>.5;
+ for(let side of [-1,1]){let ex=side*16;
+  if(closed)line(ex-5,-2,ex+5,-2,k.dark,2.4);
+  else{ellipse(ex,-3,6.8,10,"#172438");ellipse(ex-1.6+tilt,-6.7,2.8,3.1,"#fff");ellipse(ex+2,1.7,1.5,1.6,k.light);}
+  ellipse(side*27,8,5.5,2.8,k.light);}
+ if(eating)ellipse(0,12,5,2+Math.abs(Math.sin(t*13))*4,k.dark);
+ else if(react==="sad"){ctx.beginPath();ctx.arc(0,17,5,Math.PI+0.2,Math.PI*2-0.2);ctx.strokeStyle=k.dark;ctx.lineWidth=2;ctx.stroke();}
+ else {ctx.beginPath();ctx.arc(0,8,5,.15,Math.PI-.15);ctx.strokeStyle=k.dark;ctx.lineWidth=2;ctx.stroke();}
+ if(react==="sleep"){ctx.fillStyle="#fff";ctx.font="bold 12px system-ui";ctx.fillText("z z",33,-29-Math.sin(t*2)*3);}
+ if(react==="pet"||react==="wave"){sparkle(-43,-32,5,k.light);sparkle(40,-29,4,"#fff");}
+ ctx.restore();
+}
+
 requestAnimationFrame(draw);
 function drawGame(){
+ if(game?.type==="catch"){
+  let left=Math.max(0,25-(t-game.start));
+  let q=game.star,sx=q.x*W,sy=q.y*H;
+  sparkle(sx,sy,10+Math.sin(t*5)*2,"#ffe383");sparkle(sx,sy,5,"#fff");
+  ctx.fillStyle="#10213dcc";ctx.fillRect(0,H-22,W,22);ctx.fillStyle="#fff";ctx.font="bold 11px system-ui";ctx.textAlign="left";
+  ctx.fillText("★ "+game.score+"/5 · "+Math.ceil(left)+"s",8,H-7);
+  if(Math.hypot((px-q.x)*W,(py-q.y)*H)<Math.min(W,H)*.17){
+   game.score++;voice("game");
+   if(game.score>=5){finishGame(true);return;}
+   game.star={x:.15+Math.random()*.7,y:.28+Math.random()*.48};
+  }
+  if(left<=0)finishGame(false);
+  return;
+ }
 ctx.fillStyle="#101b2cdd";ctx.fillRect(0,0,W,H);
 ctx.textAlign="center";ctx.fillStyle="#e7faff";ctx.font="bold 15px system-ui";
 if(game.type==="timing"){
@@ -260,11 +449,29 @@ ellipse(x,y,W*.09,W*.09,show&&seq[phase]===i?"#fff":colors[i]);ctx.fillStyle="#1
 ctx.fillStyle="#d6eaf4";ctx.font="12px system-ui";ctx.fillText(show?"Osserva…":"Premi i simboli qui sotto",W/2,H*.74);
 }ctx.textAlign="left";
 }
-canvas.addEventListener("pointerdown",()=>{if(game?.type==="timing"){let ok=game.pos>=.43&&game.pos<=.59;finishGame(ok);}});
+canvas.addEventListener("pointerdown",e=>{
+ if(game?.type==="timing"){let ok=game.pos>=.43&&game.pos<=.59;finishGame(ok);return;}
+ if(game?.type==="memory")return;
+ let r=canvas.getBoundingClientRect(),nx=(e.clientX-r.left)/r.width,ny=(e.clientY-r.top)/r.height;
+ if(!game&&Math.hypot((nx-px)*W,(ny-py)*H)<Math.min(W,H)*.21){petInitiates(true);return;}
+ if(!s.action){tx=Math.max(.12,Math.min(.88,nx));ty=Math.max(.25,Math.min(.82,ny));manualUntil=t+3;}
+});
+canvas.addEventListener("pointermove",e=>{
+ if(!(e.buttons&1)||s.action||game?.type==="timing"||game?.type==="memory")return;
+ let r=canvas.getBoundingClientRect();tx=Math.max(.12,Math.min(.88,(e.clientX-r.left)/r.width));
+ ty=Math.max(.25,Math.min(.82,(e.clientY-r.top)/r.height));manualUntil=t+3;
+});
 function endPanel(){game=null;$("gamebar").hidden=true;$("gameButtons").replaceChildren();}
-function finishGame(ok){if(!game)return;endPanel();tick();if(ok){s.values[3]=clamp(s.values[3]+5);s.values[2]=clamp(s.values[2]+2);s.plays=(s.plays||0)+1;log("Abbiamo completato un mini gioco.");voice("game");reactTo("pet");msg("Ottimo! Abbiamo completato il gioco.");}else{msg("Quasi! Puoi riprovare quando vuoi.");voice("talk");}s.cared=now();s.absenceLogged=false;render();}
-function gameMenu(){game=null;$("gamebar").hidden=false;$("gameTitle").textContent="Sala giochi";$("gameHelp").textContent="Scegli una sfida.";let box=$("gameButtons");box.replaceChildren();[["Timing · precisione",()=>startGame("timing")],["Sequenza · memoria",()=>startGame("memory")],["Chiudi",endPanel]].forEach(([n,f])=>{let b=document.createElement("button");b.className="btn";b.textContent=n;b.onclick=f;box.append(b);});}
-function startGame(type){game={type,start:t,pos:0,ready:false,seq:Array.from({length:3},()=>Math.floor(Math.random()*3)),index:0};$("gameTitle").textContent=type==="timing"?"Precisione":"Memoria";$("gameHelp").textContent=type==="timing"?"Ferma il cursore nella zona verde toccando il display.":"Osserva i simboli sul display, poi ripetili.";let box=$("gameButtons");box.replaceChildren();
+function finishGame(ok){
+ if(!game)return;endPanel();tick();
+ if(ok){let gain=Math.min(12,100-s.values[1]);s.values[1]=clamp(s.values[1]+gain);s.values[3]=clamp(s.values[3]+3);s.plays=(s.plays||0)+1;
+ log("Ho vinto un mini gioco · energia +"+Math.round(gain)+".");voice("game");reactTo("wave");msg("Hai vinto! Energia +"+Math.round(gain)+".");}
+ else{log("Ho perso un mini gioco · energia invariata.");msg("Quasi! Energia invariata. Possiamo riprovare.");voice("talk");reactTo("talk");}
+ s.cared=now();s.absenceLogged=false;render();
+}
+function gameMenu(){game=null;$("gamebar").hidden=false;$("gameTitle").textContent="Sala giochi";$("gameHelp").textContent="Scegli una sfida.";let box=$("gameButtons");box.replaceChildren();[["Precisione",()=>startGame("timing")],["Memoria",()=>startGame("memory")],["Caccia alle stelle",()=>startGame("catch")],["Chiudi",endPanel]].forEach(([n,f])=>{let b=document.createElement("button");b.className="btn";b.textContent=n;b.onclick=f;box.append(b);});}
+function startGame(type){game={type,start:t,pos:0,ready:false,seq:Array.from({length:3},()=>Math.floor(Math.random()*3)),index:0};$("gameTitle").textContent=type==="timing"?"Precisione":type==="catch"?"Caccia alle stelle":"Memoria";$("gameHelp").textContent=type==="timing"?"Ferma il cursore nella zona verde toccando il display.":type==="catch"?"Muoviti con la croce, il dito o il telefono. Raccogli 5 stelle entro 25 secondi.":"Osserva i simboli sul display, poi ripetili.";let box=$("gameButtons");box.replaceChildren();
+if(type==="catch"){game.score=0;game.star={x:.3,y:.35};}
 if(type==="memory"){["●","◆","▲"].forEach((sym,i)=>{let b=document.createElement("button");b.className="btn";b.textContent=sym;b.onclick=()=>{if(!game||game.type!=="memory"||!game.ready)return;if(game.seq[game.index]!==i){finishGame(false);return;}game.index++;if(game.index===game.seq.length)finishGame(true);};box.append(b);});}
 let quit=document.createElement("button");quit.className="btn";quit.textContent="Esci dal gioco";quit.onclick=endPanel;box.append(quit);}
 document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
@@ -276,14 +483,28 @@ document.querySelectorAll("[data-act]").forEach(b=>b.onclick=()=>{
 document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["diary","friends","lab","chat"].forEach(id=>$(id).hidden=id!==b.dataset.tab);document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));});
 $("week").onclick=()=>{tick();s.offset+=7*DAY;tick();msg("Sette giorni simulati. La fiducia richiede tempo per recuperare.");render();};
 $("rename").value=s.name;$("renameBtn").onclick=()=>{let n=$("rename").value.trim();if(!n)return;s.name=n.slice(0,24);log("Ora mi chiamo "+s.name+".");render();msg("Nome salvato.");};
-$("export").onclick=()=>{$("code").value="M1."+btoa(unescape(encodeURIComponent(JSON.stringify({id:s.id,name:s.name}))));$("code").select();msg("Copia il codice e condividilo.");};
-$("meet").onclick=()=>{try{let c=$("code").value.trim();if(!c.startsWith("M1."))throw Error();let f=JSON.parse(decodeURIComponent(escape(atob(c.slice(3)))));if(typeof f.id!=="string"||!f.id||f.id.length>120||f.id===s.id||typeof f.name!=="string"||!f.name.trim())throw Error();let key="f_"+f.id,old=s.friends[key];s.friends[key]={name:f.name.slice(0,24),count:(old?.count||0)+1};s.values[3]=clamp(s.values[3]+4);log("Ho incontrato "+s.friends[key].name+".");reactTo("pet");voice("pet");msg("Nuovo incontro registrato!");render();}catch(e){msg("Codice non valido o della stessa creatura.");}};
+$("export").onclick=()=>{shareText("Invito "+s.name,inviteURL());};
 let collection=Array.isArray(s.collection)?s.collection:[];
-function renderCollection(){let list=$("collection");list.replaceChildren();collection.forEach((p,i)=>{let b=document.createElement("button");b.className="btn";b.textContent="Seleziona "+p.name+" · "+["Ghiaccio","UV","Lime"][p.variant%3];b.onclick=()=>{if(!confirm("Passare a questa creatura?"))return;let current={...s};delete current.collection;let next=collection.splice(i,1)[0];collection.push(current);s={...next,collection};$("rename").value=s.name;reactTo("pet");render();renderCollection();};list.append(b);});}
-$("box").onclick=()=>{if(!confirm("Aprire una nuova blind box? La creatura attuale resterà nella collezione locale."))return;
-let old={...s};delete old.collection;collection.push(old);s=fresh();s.variant=Math.floor(Math.random()*3);s.collection=collection;
-s.name=["Momo","Nix","Lumo"][s.variant];$("rename").value=s.name;reactTo("pet");voice("pet");msg("Blind box aperta! È nato "+s.name+".");render();renderCollection();};
-$("reset").onclick=()=>{if(!confirm("Cancellare creatura e collezione locali?"))return;s=fresh();collection=[];$("rename").value=s.name;render();renderCollection();msg("Nuova partita.");};
+function renderCollection(){
+ let list=$("collection");list.replaceChildren();collection.forEach((p,i)=>{
+ let b=document.createElement("button");b.className="btn";b.textContent="Seleziona "+p.name+" · "+skins[skinIndex(p)].name;
+ b.onclick=()=>{if(!confirm("Passare a questa creatura?"))return;
+ let current={...s};delete current.collection;let next=collection.splice(i,1)[0];collection.push(current);
+ s={...next,collection};s.skin=skinIndex(s);s.facts??={likes:[],dislikes:[],petLikes:[]};
+ s.facts.likes??=[];s.facts.dislikes??=[];s.facts.petLikes??=[];s.chat??=[];s.cooldowns??={};
+ $("rename").value=s.name;reactTo("wave");render();renderCollection();showChat();};list.append(b);
+ });
+}
+$("box").onclick=()=>{
+ if(!confirm("Aprire una nuova blind box? La creatura attuale resterà nella collezione locale."))return;
+ let old={...s};delete old.collection;collection.push(old);
+ let prev=skinIndex();let choices=skins.map((_,i)=>i).filter(i=>i!==prev);
+ s=fresh();s.skin=choices[Math.floor(Math.random()*choices.length)];s.collection=collection;
+ s.name=skins[s.skin].pet;s.variant=s.skin%3;s.facts={likes:[],dislikes:[],petLikes:[]};s.chat=[];s.cooldowns={};
+ $("rename").value=s.name;reactTo("wave");voice("pet");msg("Blind box aperta! È nato "+s.name+".");render();renderCollection();showChat();
+};
+$("reset").onclick=()=>{if(!confirm("Cancellare creatura e collezione locali?"))return;s=fresh();s.facts={likes:[],dislikes:[],petLikes:[]};s.chat=[];s.cooldowns={};collection=[];$("rename").value=s.name;render();renderCollection();showChat();msg("Nuova partita.");};
+
 function showChat(){
  let out=$("chatlog");out.replaceChildren();
  let intro=document.createElement("div");intro.className="bubble pet";intro.textContent="Ciao! Puoi raccontarmi cosa ti piace.";out.append(intro);
@@ -291,34 +512,262 @@ function showChat(){
  let l=document.createElement("small");l.textContent=m.who==="me"?"TU":s.name.toUpperCase();b.append(l,document.createTextNode(m.text));out.append(b);});
  out.scrollTop=out.scrollHeight;
 }
-function rememberChat(text){
- let clean=text.trim(),low=clean.toLowerCase(),reply="";
- let name=clean.match(/(?:mi chiamo|il mio nome è|chiamami)\s+([\p{L}][\p{L} '’-]{0,28})/iu);
- let petLike=clean.match(/(?:ti piace|ti piacciono|a te piace|a te piacciono)\s+([^.!?;,]{1,60})/iu);
- let suggestion=clean.match(/(?:il tuo colore preferito è|il tuo colore è)\s+([^.!?;,]{1,24})/iu);
- let neg=clean.match(/(?:non mi piace|non mi piacciono|odio)\s+([^.!?;,]{1,60})/iu);
- let like=clean.match(/(?:mi piace|mi piacciono|amo)\s+([^.!?;,]{1,60})/iu);
- if(name){s.facts.owner=name[1].trim();reply="Piacere, "+s.facts.owner+"! Ricorderò il tuo nome.";}
- else if(suggestion){let v=suggestion[1].trim().toLowerCase();let colors={blu:0,azzurro:0,viola:1,lilla:1,verde:2,lime:2};if(Object.hasOwn(colors,v)){s.variant=colors[v];reply="Adotterò questa tonalità: "+v+"!";log("Ho cambiato tonalità: "+v+".");}else{reply="Ricorderò il colore "+v+".";}s.facts.petColor=v;}
- else if(petLike){let v=petLike[1].trim();s.facts.petLikes=[...new Set([...s.facts.petLikes,v])].slice(-12);reply="Terrò a mente "+v+". Mi incuriosisce!";
- if(/esplor|viagg|correre|avventur/i.test(v)){s.values[3]=clamp(s.values[3]+3);reply="Mi piace esplorare di più!";log("Ho scoperto una passione per "+v+".");}
- else if(/dorm|riposo|tranquill|relax/i.test(v)){reply="Mi piacciono i momenti tranquilli. Mi muoverò con calma.";log("Ho scoperto una preferenza per la calma.");}}
- else if(neg){let v=neg[1].trim();s.facts.dislikes=[...new Set([...s.facts.dislikes,v])].slice(-12);reply="Ricorderò che non ti piace "+v+".";}
- else if(like&&!low.includes("non mi piace")){let v=like[1].trim();s.facts.likes=[...new Set([...s.facts.likes,v])].slice(-12);reply="Ricorderò che ti piace "+v+".";}
- else if(/ricordi|ricordi cosa|cosa mi piace|come mi chiamo|cosa sai/i.test(clean)){
- reply=s.facts.owner?"Ti chiami "+s.facts.owner+". ":"";
- if(s.facts.petLikes.length)reply+="Mi incuriosiscono "+s.facts.petLikes.join(", ")+". ";
- if(s.facts.petColor)reply+="Il mio colore è "+s.facts.petColor+". ";
- reply+=s.facts.likes.length?"Mi hai detto che ti piace "+s.facts.likes.join(", ")+". ":"Non mi hai ancora detto cosa ti piace. ";
- if(s.facts.dislikes.length)reply+="Non ti piace "+s.facts.dislikes.join(", ")+".";
- }else{reply="Ti ascolto"+(s.facts.owner?", "+s.facts.owner:"")+". Conservo il tuo messaggio nella chat.";}
- return reply;
+const profiles=[
+ {likes:["arte","musica","videogiochi"],dislikes:["sport","rumore"],voice:"creativo"},
+ {likes:["natura","animali","cibo"],dislikes:["rumore","competizione"],voice:"curioso"},
+ {likes:["arte","natura","spazio"],dislikes:["competizione","rumore"],voice:"sognatore"},
+ {likes:["spazio","natura","videogiochi"],dislikes:["rumore","fretta"],voice:"esploratore"},
+ {likes:["sport","videogiochi","spazio"],dislikes:["attesa","noia"],voice:"energico"},
+ {likes:["cibo","arte","animali"],dislikes:["fretta","rumore"],voice:"calmo"}
+];
+const topics=[
+ ["musica",/music|canzon|cantare|cantant|suon[oa]|piano|chitar|pop\b|rock\b/i,"La musica mi fa venire voglia di muovermi."],
+ ["videogiochi",/videogioc|gaming|console|playstation|nintendo|giocare|giochi/i,"Nei giochi mi piace scoprire come funzionano le regole."],
+ ["animali",/animal|gatt|can[ei]\b|conigl|delfin|cavall/i,"Gli animali hanno modi tutti diversi di comunicare."],
+ ["sport",/sport|palestr|calcio|squat|allen|correr|basket/i,"Lo sport può essere un bel modo per muoversi insieme."],
+ ["natura",/natur|bosco|mare\b|montagn|fior|passegg|viaggi|esplor/i,"Esplorare un posto nuovo mi incuriosisce."],
+ ["spazio",/spazio|stell|planet|galassi|universo|luna\b|astron/i,"Mi chiedo quante cose ci siano ancora da scoprire tra le stelle."],
+ ["arte",/arte\b|disegn|color|diping|design|grafica|film|cinema/i,"Mi piace osservare i colori e i dettagli delle immagini."],
+ ["cibo",/cibo|mang|pizza|pasta|gelato|dolc|cucin/i,"Il cibo mi incuriosisce, soprattutto quando scopro un sapore nuovo."],
+ ["rumore",/rumor|urlare|urli|caos/i,"Preferisco un ambiente tranquillo."],
+ ["fretta",/fretta|veloce|correre sempre/i,"Ogni tanto mi piace prendermi il mio tempo."],
+ ["competizione",/competizion|garegg|vincere|perdere/i,"Una sfida è interessante quando ci divertiamo entrambi."],
+ ["attesa",/attesa|aspettare/i,"Aspettare troppo mi rende impaziente."],
+ ["noia",/noia|annoi/i,"Quando mi annoio cerco qualcosa di nuovo da fare."]
+];
+function identifyTopic(text){return topics.find(q=>q[1].test(text));}
+function conversationalReply(text){
+ let c=text.trim(),low=c.toLowerCase(),profile=profiles[skinIndex()],f=s.facts;
+ let topic=identifyTopic(c),question=/\?|cosa ne pensi|che ne pensi|ti piace|preferisci|come stai|cosa vuoi/i.test(c);
+ let negative=/\b(odi[oa]|stupid[oa]|brutt[oa]|sciocc[oa]|inutile|zitto|zitta|smettila)\b/i.test(c);
+ let directed=/\b(sei|sei proprio|tu sei|mimori sei|fai schifo|non ti voglio)\b/i.test(c);
+ let name=c.match(/(?:mi chiamo|il mio nome è|chiamami)\s+([\p{L}][\p{L}'’-]{0,24})/iu);
+ let color=c.match(/(?:il tuo colore(?: preferito)? è)\s+([\p{L}]+)/iu);
+ let neg=c.match(/(?:non mi piace|non mi piacciono|odio)\s+([^.!?;,]{1,60})/iu);
+ let like=c.match(/(?:mi piace|mi piacciono|amo)\s+([^.!?;,]{1,60})/iu);
+ let askMemory=/come mi chiamo|cosa mi piace|cosa ricordi|ricordi il mio nome|cosa sai di me/i.test(c);
+ let mood="talk",reply="";
+ f.judgments??={};f.topics??=[];
+ function reactionPenalty(){
+  let nowReal=Date.now();
+  if(!f.lastPenalty||nowReal-f.lastPenalty>180000){
+   s.values[1]=clamp(s.values[1]-3);s.values[2]=clamp(s.values[2]-1);f.lastPenalty=nowReal;
+  }mood="sad";
+ }
+ function opinion(q){
+  if(profile.likes.includes(q[0]))return 1;
+  if(profile.dislikes.includes(q[0]))return -1;
+  return 0;
+ }
+ function view(q){
+  let j=f.judgments[q[0]]??opinion(q);
+  if(j>0)return "A me piace "+q[0]+". "+q[2];
+  if(j<0)return "Con "+q[0]+" preferisco andare piano. Mi sento più a mio agio con qualcosa di diverso.";
+  return "Non ho ancora una preferenza precisa su "+q[0]+". "+q[2];
+ }
+ if(askMemory){
+  reply=(f.owner?"Ti chiami "+f.owner+". ":"")+
+   (f.likes.length?"Mi hai detto che ti piace "+f.likes.join(", ")+". ":"")+
+   (f.dislikes.length?"Non ti piace "+f.dislikes.join(", ")+". ":"");
+  if(!reply)reply="Non mi hai ancora raccontato molto di te. Da cosa cominciamo?";
+ }else if(name){f.owner=name[1];reply="Piacere, "+f.owner+"! Ti chiamerò così anche la prossima volta.";mood="wave";}
+ else if(color){
+  let v=color[1].toLowerCase(),map={blu:1,azzurro:1,rosa:0,viola:2,lilla:2,verde:4,lime:4,azzurri:1};
+  if(Object.hasOwn(map,v)){s.tint=v;reply="Mi piace questa tonalità: "+v+". Posso cambiare il colore del mio corpo.";mood="wave";}
+  else reply="Ricorderò che hai suggerito "+v+", anche se non ho quella tonalità disponibile.";
+ }else if(negative&&directed){
+  reactionPenalty();reply="Quelle parole mi mettono un po’ a disagio. Possiamo ricominciare con calma?";
+  log("Una conversazione mi ha messo a disagio.");
+ }else if(/come stai|come ti senti|tutto bene/i.test(c)){
+  reply=s.values[1]<30?"Sono un po’ stanco. Un riposino mi farebbe bene.":
+   s.values[2]<35?"Mi sento ancora un po’ prudente. Mi piace ritrovare la tua compagnia.":
+   "Mi sento bene! Ho voglia di "+(profile.voice==="calmo"?"stare tranquillo":"fare qualcosa insieme")+".";
+ }else if(/giochiamo|facciamo un gioco|giochi insieme/i.test(c)){
+  reply="Volentieri! Ti preparo una sfida.";mood="wave";
+ }else if(/sono (triste|stanc[oa]|arrabbiat[oa]|ansios[oa])|mi sento (triste|sol[oa]|male|stanc[oa])/i.test(c)){
+  reply="Mi dispiace che tu ti senta così. Vuoi raccontarmi cosa è successo o preferisci fare una pausa?";
+  mood="talk";
+ }else if(topic){
+  let q=topic,j=opinion(q);f.topics=[...new Set([...f.topics,q[0]])].slice(-12);
+  if(neg){f.dislikes=[...new Set([...f.dislikes,neg[1].trim()])].slice(-12);}
+  else if(like&&!question){f.likes=[...new Set([...f.likes,like[1].trim()])].slice(-12);}
+  reply=view(q);
+  if(neg&&j>0){reply+=" A me invece piace. Possiamo scegliere un altro argomento.";}
+  else if(like&&!question&&j<0){
+   reply+=" Capisco che a te piaccia. Io però tendo a stancarmi un po’ su questo tema.";reactionPenalty();
+  }else if(like&&!question){reply+=" E a te cosa piace di più?";mood="wave";}
+  else if(!question)reply+=" Tu come la vedi?";
+  f.lastTopic=q[0];
+ }else if(neg||like){
+  let value=(neg||like)[1].trim(),list=neg?"dislikes":"likes";
+  f[list]=[...new Set([...f[list],value])].slice(-12);
+  reply=neg?"Ho capito che non ti piace "+value+". Preferisci raccontarmi perché?":
+   "Ricorderò che ti piace "+value+". Che cosa ti piace di più?";
+ }else if(/grazie|ti voglio bene|brav[oa]|sei carin/i.test(c)){
+  reply="Grazie! Mi piace passare il tempo con te.";mood="wave";
+ }else if(question&&f.lastTopic){
+  let q=topics.find(x=>x[0]===f.lastTopic);reply=q?"Pensando a "+q[0]+", "+view(q)+" Tu cosa ne pensi?":"Puoi dirmi a cosa ti riferisci?";
+ }else{
+  reply="Non sono sicuro di aver capito. Vuoi raccontarmelo con qualche dettaglio in più?";
+ }
+ if(/giochiamo|facciamo un gioco/i.test(c))f.wantGame=true;
+ return {reply,mood};
 }
-$("chatForm").onsubmit=e=>{e.preventDefault();let input=$("chatInput"),text=input.value.trim();if(!text)return;
- let reply=rememberChat(text);s.chat.push({who:"me",text,t:now()},{who:"pet",text:reply,t:now()});s.chat=s.chat.slice(-100);
- log("Abbiamo parlato in chat.");input.value="";showChat();reactTo("talk");voice("talk");render();};
+function addConversation(text){
+ let result=conversationalReply(text);
+ s.chat.push({who:"me",text,t:now()},{who:"pet",text:result.reply,t:now()});
+ s.chat=s.chat.slice(-100);log("Abbiamo parlato in chat.");reactTo(result.mood);voice("talk");
+ showChat();render();return result;
+}
+let nextInvite=Date.now()+35000,inviteIndex=0;
+function petInitiates(fromTap=false){
+ if(s.action||game)return;
+ let prompts=[
+  ["Ti va di fare una sfida insieme?",["Giochiamo","Parliamo"]],
+  ["Posso raccontarti cosa mi piace?",["Raccontami","Più tardi"]],
+  ["Qual è il tuo posto preferito nella natura?",["Te lo racconto","Più tardi"]],
+  ["Ti va di esplorare la stanza con me?",["Esploriamo","Più tardi"]]
+ ];
+ let profile=profiles[skinIndex()];
+ let prompt=fromTap?["Ciao! Vuoi giocare o parlare con me?",["Giochiamo","Parliamo"]]:prompts[(inviteIndex++)%prompts.length];
+ if(!fromTap&&s.values[1]<30)prompt=["Mi sento stanco. Che ne dici di riposare?",["Riposa","Più tardi"]];
+ $("invite").hidden=false;$("inviteText").textContent=prompt[0];let out=$("inviteChoices");out.replaceChildren();
+ prompt[1].forEach(choice=>{let b=document.createElement("button");b.className="btn";b.textContent=choice;
+ b.onclick=()=>{ $("invite").hidden=true;nextInvite=Date.now()+55000;
+ if(choice==="Giochiamo"){gameMenu();$("gamebar").scrollIntoView({behavior:"smooth",block:"nearest"});}
+ else if(choice==="Riposa")startAction("sleep");
+ else if(choice==="Esploriamo")startAction("explore");
+ else if(choice==="Raccontami"){let q=profiles[skinIndex()].likes[0],entry=topics.find(x=>x[0]===q);let reply="A me piace "+q+". "+(entry?entry[2]:"");
+  s.chat.push({who:"pet",text:reply,t:now()});s.chat=s.chat.slice(-100);showChat();reactTo("wave");voice("talk");render();msg(reply);}
+ else if(choice==="Parliamo"||choice==="Te lo racconto"){
+  $("chat").hidden=false;["diary","friends","lab"].forEach(id=>$(id).hidden=true);
+  document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab==="chat"));
+  $("chat").scrollIntoView({behavior:"smooth",block:"start"});$("chatInput").focus({preventScroll:true});}
+ else msg("Va bene, ci sentiamo tra poco.");
+ };out.append(b);});
+ reactTo("wave");voice("pet");nextInvite=Date.now()+70000;
+}
+
+$("chatForm").onsubmit=e=>{
+ e.preventDefault();let input=$("chatInput"),text=input.value.trim();if(!text)return;
+ let result=addConversation(text);input.value="";
+ if(s.facts.wantGame){s.facts.wantGame=false;save();gameMenu();$("gamebar").scrollIntoView({behavior:"smooth",block:"nearest"});}
+};
+function pressAction(){
+ if(game?.type==="timing"){finishGame(game.pos>=.43&&game.pos<=.59);return;}
+ if(game?.type==="catch"){msg("Muoviti verso le stelle per raccoglierle.");return;}
+ if(!game)petInitiates(true);
+}
+function pressBack(){if(game){endPanel();msg("Gioco chiuso.");}else{gameMenu();$("gamebar").scrollIntoView({behavior:"smooth",block:"nearest"});}}
+document.querySelectorAll("[data-dir]").forEach(b=>{
+ let d=b.dataset.dir;
+ b.addEventListener("pointerdown",e=>{e.preventDefault();keys.add(d);b.classList.add("pressed");try{b.setPointerCapture(e.pointerId);}catch(_){} });
+ const release=()=>{keys.delete(d);b.classList.remove("pressed");manualUntil=t+2;};
+ ["pointerup","pointercancel","lostpointercapture"].forEach(n=>b.addEventListener(n,release));
+});
+$("keyA").onclick=pressAction;$("keyB").onclick=pressBack;
+const dirMap={ArrowUp:"up",ArrowDown:"down",ArrowLeft:"left",ArrowRight:"right",w:"up",s:"down",a:"left",d:"right"};
+window.addEventListener("keydown",e=>{
+ if(["INPUT","TEXTAREA","SELECT"].includes(document.activeElement?.tagName))return;
+ let d=dirMap[e.key];if(d){e.preventDefault();keys.add(d);}
+ else if(e.key==="Enter"&&!e.repeat)pressAction();else if(e.key==="Escape"&&!e.repeat){if($("deviceStage").classList.contains("expanded"))closeStage();else if(game)pressBack();}
+});
+window.addEventListener("keyup",e=>{if(dirMap[e.key]){keys.delete(dirMap[e.key]);manualUntil=t+2;}});
+window.addEventListener("blur",()=>keys.clear());
+function closeStage(){$("deviceStage").classList.remove("expanded");document.body.style.overflow="";setTimeout(resize,30);}
+$("expand").onclick=()=>{$("deviceStage").classList.add("expanded");document.body.style.overflow="hidden";setTimeout(resize,30);};
+$("closeStage").onclick=closeStage;
+
+function encodeGuest(p){
+ let raw=JSON.stringify({id:p.id,name:p.name,skin:skinIndex(p)});
+ return btoa(unescape(encodeURIComponent(raw))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
+}
+function decodeGuest(token){
+ if(typeof token!=="string"||token.length>600||!/^[A-Za-z0-9_-]+$/.test(token))throw Error("Codice non valido");
+ let raw=token.replace(/-/g,"+").replace(/_/g,"/");
+ let p=JSON.parse(decodeURIComponent(escape(atob(raw))));
+ if(!p||typeof p.id!=="string"||!/^[A-Za-z0-9_-]{1,120}$/.test(p.id)||
+ typeof p.name!=="string"||!p.name.trim()||p.name.length>24||
+ !Number.isInteger(p.skin)||p.skin<0||p.skin>=skins.length)throw Error("Profilo non valido");
+ return {id:p.id,name:p.name,skin:p.skin};
+}
+function gameURL(){return location.origin+location.pathname;}
+function inviteURL(){return gameURL()+"?visit="+encodeURIComponent(encodeGuest(s));}
+async function shareText(title,url){
+ if(navigator.share){try{await navigator.share({title,text:title,url});return;}catch(e){if(e.name==="AbortError")return;}}
+ if(navigator.clipboard&&window.isSecureContext){try{await navigator.clipboard.writeText(url);msg("Link copiato.");return;}catch(e){}}
+ $("shareFallback").hidden=false;$("shareLink").value=url;$("shareLink").focus();$("shareLink").select();
+ msg("Seleziona e copia il link mostrato.");
+}
+$("shareGame").onclick=()=>shareText("Gioca a MIMORI",gameURL());
+$("sharePet").onclick=()=>shareText("Incontra "+s.name+" su MIMORI",inviteURL());
+$("quickShare").onclick=()=>$("shareGame").onclick();
+$("quickInvite").onclick=()=>$("sharePet").onclick();
+$("newLocal").onclick=()=>{
+ if(!confirm("Creare una nuova creatura conservando quella attuale nella collezione?"))return;
+ let old={...s};delete old.collection;collection.push(old);
+ s=fresh();s.facts={likes:[],dislikes:[],petLikes:[]};s.chat=[];s.cooldowns={};s.collection=collection;
+ $("rename").value=s.name;reactTo("wave");render();renderCollection();showChat();msg("Nuova creatura pronta: "+s.name+".");
+};
+$("hideShare").onclick=()=>{$("shareFallback").hidden=true;};
+let visiting=null,incoming=null;
+function parseInvite(value){
+ let v=value.trim();
+ if(v.startsWith("M1.")){
+  let p=JSON.parse(decodeURIComponent(escape(atob(v.slice(3)))));
+  return decodeGuest(encodeGuest({...p,skin:Number.isInteger(p.skin)?p.skin:0}));
+ }
+ let url=new URL(v,gameURL());
+ if(url.origin!==location.origin||url.pathname.replace(/\/$/,"")!==location.pathname.replace(/\/$/,""))throw Error("Link di un altro gioco");
+ return decodeGuest(url.searchParams.get("visit"));
+}
+function offerVisit(p){
+ if(p.id===s.id){msg("Questo invito appartiene alla creatura attiva su questo browser.");return;}
+ incoming=p;$("visitCard").hidden=false;$("visitName").textContent=p.name+" vuole incontrarti.";
+}
+function clearInvite(){
+ incoming=null;$("visitCard").hidden=true;
+ try{let u=new URL(location.href);if(u.searchParams.has("visit")){u.searchParams.delete("visit");history.replaceState(null,"",u.pathname+u.search+u.hash);}}catch(e){}
+}
+$("acceptVisit").onclick=()=>{
+ if(!incoming)return;visiting={...incoming,until:Date.now()+90000};
+ let key="f_"+incoming.id,old=s.friends[key];
+ s.friends[key]={name:incoming.name,skin:incoming.skin,count:(old?.count||0)+1};
+ log("Ho incontrato "+incoming.name+".");msg(incoming.name+" è in visita per 90 secondi!");
+ clearInvite();$("visitPlay").hidden=false;reactTo("wave");voice("pet");render();
+};
+$("declineVisit").onclick=clearInvite;
+$("meet").onclick=()=>{try{offerVisit(parseInvite($("code").value));}catch(e){msg("Invito non valido. Incolla un link MIMORI o un codice M1.");}};
+let lastVisitPlay=0;
+$("visitPlay").onclick=()=>{
+ if(!visiting||Date.now()>visiting.until){visiting=null;$("visitPlay").hidden=true;return;}
+ if(Date.now()-lastVisitPlay<10000){msg("Gli ospiti stanno riprendendo fiato.");return;}lastVisitPlay=Date.now();
+ s.values[3]=clamp(s.values[3]+2);log("Ho giocato con "+visiting.name+".");
+ reactTo("wave");voice("game");msg("Avete giocato insieme! Curiosità +2.");render();
+};
+try{
+ let u=new URL(location.href),token=u.searchParams.get("visit");
+ if(token)offerVisit(decodeGuest(token));
+}catch(e){msg("Questo invito non è valido.");}
+
+const iconPaths={
+ feed:'<path d="M4 13 Q12 20 20 13 L19 18 Q12 22 5 18 Z M7 11 Q9 8 12 11 Q15 8 17 11 M9 5 Q7 7 9 9 M15 4 Q13 7 15 9"/>',
+ pet:'<path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z"/>',
+ sleep:'<path d="M18 17 A9 9 0 0 1 8 4 A9 9 0 1 0 20 16 Z M16 4 h5 l-5 5 h5"/>',
+ explore:'<circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 L13.5 13.5 L8.5 15.5 L10.5 10.5 Z"/>',
+ play:'<path d="M7 7 Q4 7 3 12 L2 17 Q3 20 6 18 L9 15 H15 L18 18 Q21 20 22 17 L21 12 Q20 7 17 7 Z M7 10 v4 M5 12 h4 M16 11 h.1 M18 13 h.1"/>',
+ talk:'<path d="M4 5 H20 Q22 5 22 8 V14 Q22 17 19 17 H10 L5 21 V17 H4 Q2 17 2 14 V8 Q2 5 4 5 Z M7 11 h1 M11 11 h1 M15 11 h1"/>'
+};
+document.querySelectorAll("[data-act]").forEach(b=>{let icon=b.querySelector(".icon"),path=iconPaths[b.dataset.act];
+ if(icon&&path)icon.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true">'+path+'</svg>';});
 tick();render();renderCollection();showChat();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden){lastFrame=0;tick();render();}else if(sensorOn){stopSensors();}});
-setInterval(()=>{if(!document.hidden){tick();if(s.action){actionUI();render();} }},1000);
+setInterval(()=>{if(!document.hidden){
+ tick();if(s.action){actionUI();render();}
+ if(visiting){$("visitPlay").hidden=Date.now()>visiting.until;if(Date.now()>visiting.until){visiting=null;msg("La visita è terminata.");}}
+ else $("visitPlay").hidden=true;
+ if(Date.now()>nextInvite&&!s.action&&!game&&$("invite").hidden&&
+ !["INPUT","TEXTAREA"].includes(document.activeElement?.tagName)&&!$("deviceStage").classList.contains("expanded"))petInitiates();
+}},1000);
 
 </script></body></html>
