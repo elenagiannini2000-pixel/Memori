@@ -1,7 +1,7 @@
 "use strict";
 const scopePath=new URL(self.registration.scope).pathname;
 const PREFIX="mimori-pwa:"+scopePath+":";
-const CACHE=PREFIX+"v7-2";
+const CACHE=PREFIX+"v9-1";
 const ASSETS=["./","./index.html","./manifest.webmanifest","./icon-192.png",
  "./icon-512.png","./apple-touch-icon.png","./maskable-512.png"];
 self.addEventListener("install",event=>{
@@ -38,6 +38,7 @@ self.addEventListener("fetch",event=>{
  if(allowed)event.respondWith((async()=>{
   const cache=await caches.open(CACHE),hit=await cache.match(req);
   if(hit)return hit;
-  const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());return response;
+  const response=await fetch(req);if(response.ok)await cache.put(req,response.clone());
+  return response;
  })());
 });
