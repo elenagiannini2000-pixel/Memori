@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#11151d"><title>MIMORI — Pocket Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#11151d;color:#eef4fc;font:16px system-ui,-apple-system,sans-serif;min-height:100vh;background-image:radial-gradient(ellipse at 10% 0%,#263947,transparent 55%),radial-gradient(ellipse at 100% 60%,#222c3c,transparent 55%)}main{max-width:540px;margin:auto;padding:20px 16px 38px}header{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}.logo{font-size:30px;font-weight:950;letter-spacing:-2px;font-style:italic;color:#dce7f3;text-shadow:0 2px #65788e}.tag,small{font-size:11px;letter-spacing:1.5px;color:#aabed0}.tag{border:1px solid #495a69;padding:6px 10px;border-radius:20px}.device{padding:14px;border:1px solid #b1c6d6;border-radius:42px;background:linear-gradient(140deg,#d2e0eb,#65788e 18%,#26333e 34%,#9fb5c7 53%,#34414e 72%,#a7bac8 92%);box-shadow:0 18px 45px #0007,inset 0 2px 3px #fff9,inset 0 -3px 4px #17212b}.bezel{padding:8px;background:#111820;border-radius:29px;box-shadow:inset 0 2px 5px #000}.screen{position:relative;overflow:hidden;border-radius:22px;background:linear-gradient(#72b9d1,#b7e5df 62%,#8cae85 62%);aspect-ratio:1.13;color:#203849}.screen svg{width:100%;height:100%;display:block}.hud{position:absolute;top:10px;left:12px;right:12px;display:flex;justify-content:space-between;font-size:10px;font-weight:850;letter-spacing:1px}.controls{display:flex;align-items:center;justify-content:center;gap:14px;padding:13px 0 3px}.hardware{border:1px solid #b7cbdc;background:linear-gradient(#d5e7ee,#607b91);box-shadow:0 3px 0 #283743;border-radius:50%;width:35px;height:35px;color:#172734;font-weight:bold}.hardware:active{transform:translateY(2px);box-shadow:none}.creature{transform-origin:160px 175px;animation:bob 2.4s ease-in-out infinite}@keyframes bob{50%{transform:translateY(-5px)}}.panel{background:#1b222d;border:1px solid #364452;border-radius:20px;padding:16px;margin-top:14px}.row{display:flex;align-items:center;justify-content:space-between;gap:8px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:17px;margin-bottom:10px}p{line-height:1.45;color:#c0ccda;font-size:14px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.stat label{font-size:12px;color:#c0ccda;display:flex;justify-content:space-between}.track{height:7px;background:#303e4c;border-radius:6px;margin-top:5px;overflow:hidden}.fill{height:100%;background:#a7e7e0;border-radius:6px}.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}button{cursor:pointer;font:inherit;touch-action:manipulation}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #caff45;outline-offset:3px}.action,.plain{border:1px solid #45566a;background:#273545;border-radius:14px;color:#eef5ff;padding:11px 6px;font-size:13px;font-weight:650}.action span{display:block;font-size:24px;margin-bottom:4px}.primary{background:#c5f25a;color:#18220a;border:0;border-radius:12px;padding:11px 15px;font-weight:750}.muted{color:#a7bacb;font-size:12px}.message{min-height:44px;background:#101922;padding:12px;border-radius:12px;margin-top:12px;color:#d7e7f2;font-size:14px}.tabs{display:flex;gap:6px;margin-top:14px}.tabs button{flex:1;padding:9px 4px;font-size:12px}.active{border-color:#bfee5a!important;color:#c5f25a!important}.entry{padding:10px 0;border-bottom:1px solid #34414e;font-size:14px}.entry:last-child{border:0}input,textarea{width:100%;background:#111923;color:#eef4fc;border:1px solid #45566a;border-radius:10px;padding:10px;font:inherit;margin:7px 0}textarea{resize:vertical;min-height:65px}.stack{display:grid;gap:8px}.danger{color:#ffb7b7}footer{text-align:center;margin-top:16px;color:#8296ab;font-size:11px} [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.creature{animation:none}}
+</style></head><body><main>
+<header><div class="logo">MIMORI</div><div class="tag">POCKET LAB · 01</div></header>
+<section class="device"><div class="bezel"><div class="screen">
+<svg viewBox="0 0 320 280" xmlns="http://www.w3.org/2000/svg" aria-label="Creatura digitale in un paesaggio pixel art">
+<defs><linearGradient id="fur" x2=".8" y2="1"><stop stop-color="#f2f5fc"/><stop offset=".55" stop-color="#b2c7dc"/><stop offset="1" stop-color="#718ba7"/></linearGradient></defs>
+<g fill="#e1f4ef" opacity=".8"><path d="M20 62h12V52h22v8h14v10H20z"/><path d="M225 47h13V37h23v8h17v11h-53z"/></g>
+<path d="M0 176l32-19 35 15 37-22 34 24 48-16 39 15 49-20 46 21v106H0z" fill="#739e9d"/>
+<path d="M0 190q80-19 160 1t160-4v93H0z" fill="#8caf91"/>
+<g fill="#c6d4a0"><path d="M22 219h4v-8h4v9h5v4H22zM261 231h4v-8h4v10h6v4h-14zM72 257h5v-7h4v9h5v4H72z"/></g>
+<ellipse cx="160" cy="218" rx="68" ry="11" fill="#456c69" opacity=".4"/>
+<g class="creature" id="pet">
+<path d="M112 149Q79 141 80 114Q83 98 97 108L127 131M194 130l26-24q15-9 19 6 0 27-32 39" fill="#9db6cc" stroke="#526d87" stroke-width="3"/>
+<path d="M106 173q-17 1-21 17t22 12M211 174q20 1 24 17t-24 12" fill="#90abc4" stroke="#526d87" stroke-width="3"/>
+<path d="M104 175q0-53 53-57 53-2 60 51 9 44-25 46h-60q-35-1-28-40" fill="url(#fur)" stroke="#526d87" stroke-width="3"/>
+<path d="M119 210q-5 15 11 15h15q9-2 7-14M171 211q-2 14 9 14h15q14-3 9-16" fill="#9eb5cb" stroke="#526d87" stroke-width="3"/>
+<path d="M135 125l8-13 12 7 11-12 9 13" fill="#c4d6e5" stroke="#526d87" stroke-width="3"/>
+<g id="eyes" fill="#23374b"><ellipse cx="137" cy="172" rx="7" ry="10"/><ellipse cx="182" cy="172" rx="7" ry="10"/></g>
+<g id="shine" fill="#fff"><circle cx="139" cy="168" r="2.5"/><circle cx="184" cy="168" r="2.5"/></g>
+<path id="mouth" d="M152 189q8 8 16 0" fill="none" stroke="#344b60" stroke-width="3" stroke-linecap="round"/>
+</g></svg><div class="hud"><span id="screenName">MOMO</span><span id="mood">● SERENO</span></div></div></div>
+<div class="controls"><button class="hardware" id="prev" aria-label="Azione precedente">‹</button><button class="hardware" id="select" aria-label="Esegui azione selezionata">●</button><button class="hardware" id="next" aria-label="Azione successiva">›</button></div>
+</section>
+<section class="panel"><div class="row"><h1 id="petName">Momo</h1><small id="age">GIORNO 1</small></div>
+<p id="trait">Curioso · creatura appena nata</p>
+<div class="stats" id="stats"></div>
+<div class="actions" id="actions"></div>
+<div class="message" id="message" aria-live="polite">Ciao! Sono appena arrivato. Come mi chiamo?</div>
+</section>
+<nav class="tabs"><button class="plain active" data-tab="diary">Diario</button><button class="plain" data-tab="friend">Incontri</button><button class="plain" data-tab="settings">Laboratorio</button></nav>
+<section class="panel" id="diary"><h2>Ricordi recenti</h2><div id="entries"></div></section>
+<section class="panel" id="friend" hidden><h2>Incontra un'altra creatura</h2><p>Scambiatevi un codice tramite copia e incolla. Il codice contiene solo nome e identificativo della creatura.</p>
+<div class="stack"><button class="plain" id="export">Mostra il mio codice</button><textarea id="code" aria-label="Codice creatura" placeholder="Incolla qui il codice di un amico"></textarea><button class="primary" id="meet">Fai incontrare le creature</button></div><p id="friends" style="margin-top:10px"></p></section>
+<section class="panel" id="settings" hidden><h2>Laboratorio di prova</h2><p>Simula il passare del tempo per verificare la memoria. L'orologio reale del telefono resta invariato.</p>
+<div class="stack" style="margin-top:10px"><button class="plain" id="day">Avanza di 1 giorno</button><button class="plain" id="week">Avanza di 7 giorni</button>
+<label class="muted" for="rename">Nome creatura</label><input id="rename" maxlength="24"><button class="plain" id="saveName">Salva nome</button>
+<button class="plain danger" id="reset">Ricomincia da zero</button></div></section>
+<footer>Prototipo locale · nessuna IA esterna · nessun account</footer>
+</main><script>
+(function(){
+"use strict";
+const KEY="mimori-pocket-v1",DAY=86400000,$=id=>document.getElementById(id);
+const names=["Fame","Energia","Fiducia","Curiosità"],labels=["Sazietà","Energia","Fiducia","Curiosità"];
+let storageOK=true,s,selected=0;
+function fresh(){let t=Date.now();return {id:(globalThis.crypto&&crypto.randomUUID?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now()),name:"Momo",born:t,last:t,offset:0,cared:t,absenceLogged:false,values:[75,85,50,60],events:[{t,txt:"Sono nato. Questo è il mio primo ricordo."}],friends:{},positive:0,plays:0};}
+try{s=JSON.parse(localStorage.getItem(KEY))||fresh();if(!Array.isArray(s.values)||!s.id||!s.friends)throw Error();}catch(e){s=fresh();}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(s));}catch(e){storageOK=false;}}
+function now(){return Date.now()+s.offset;}
+function clamp(n){return Math.max(0,Math.min(100,n));}
+function remember(txt){s.events.unshift({t:now(),txt});s.events=s.events.slice(0,150);}
+function tick(){let t=now(),days=Math.max(0,(t-s.last)/DAY);if(days<0.00001)return;
+s.values[0]=clamp(s.values[0]-days*18);s.values[1]=clamp(s.values[1]+days*14);
+let cared=s.cared||s.born;
+let overdueBefore=Math.max(0,(s.last-cared)/DAY-0.5);
+let overdueNow=Math.max(0,(t-cared)/DAY-0.5);
+s.values[2]=clamp(s.values[2]-(overdueNow-overdueBefore)*5);
+if((t-cared)/DAY>=2&&!s.absenceLogged){remember("Un lungo riposo di "+Math.floor((t-cared)/DAY)+" giorni. Al risveglio ho bisogno di ritrovare sicurezza.");s.absenceLogged=true;}
+s.last=t;}
+function say(txt){$("message").textContent=txt;}
+function render(){let v=s.values.map(Math.round);
+$("petName").textContent=s.name;$("screenName").textContent=s.name.toUpperCase();$("age").textContent="GIORNO "+(Math.floor(Math.max(0,now()-s.born)/DAY)+1);
+$("trait").textContent=(s.plays>=4?"Amante dei giochi":v[3]>65?"Esploratore curioso":"Curioso")+" · "+(v[2]>=70?"Molto fiducioso":v[2]<35?"Prudente":"In confidenza");
+$("mood").textContent="● "+(v[0]<25?"AFFAMATO":v[2]<35?"CAUTO":v[1]<25?"STANCO":"SERENO");
+$("stats").replaceChildren();v.forEach((n,i)=>{let el=document.createElement("div");el.className="stat";let label=document.createElement("label");label.textContent=labels[i]+"  "+n;let tr=document.createElement("div");tr.className="track";let f=document.createElement("div");f.className="fill";f.style.width=n+"%";tr.append(f);el.append(label,tr);$("stats").append(el);});
+$("mouth").setAttribute("d",v[2]<35?"M153 193q7 -5 14 0":"M152 189q8 8 16 0");
+$("entries").replaceChildren();s.events.slice(0,20).forEach(e=>{let el=document.createElement("div");el.className="entry";let d=document.createElement("div");d.className="muted";d.textContent=new Date(e.t).toLocaleDateString("it-IT");el.append(d,document.createTextNode(e.txt));$("entries").append(el);});
+let fs=Object.values(s.friends);$("friends").textContent=fs.length?"Incontrati: "+fs.map(f=>f.name+" ("+f.count+")").join(", "):"Nessun incontro ancora.";
+if(!storageOK)say("Il browser blocca il salvataggio locale. Questa sessione potrebbe andare persa.");
+save();}
+const acts=[
+{icon:"🍙",name:"Nutri",run(){let before=s.values[0];s.values[0]=clamp(before+28);let inc=s.values[2]<45?1:2;s.values[2]=clamp(s.values[2]+inc);remember("Ho ricevuto del cibo.");return before<30?"Grazie, avevo fame. Mi serve un po’ di tempo per sentirmi di nuovo sicuro.":"Buonissimo! Ora sono più sazio."}},
+{icon:"🎮",name:"Gioca",run(){if(s.values[1]<15){return "Sono stanco. Facciamo un riposino?";}s.values[1]=clamp(s.values[1]-12);s.values[3]=clamp(s.values[3]+3);s.values[2]=clamp(s.values[2]+(s.values[2]<45?2:4));s.plays++;remember("Abbiamo giocato insieme.");return "Che bello giocare con te! ("+s.plays+" partite)"}},
+{icon:"🌙",name:"Riposa",run(){s.values[1]=clamp(s.values[1]+24);remember("Ho fatto un riposino tranquillo.");return "Mi sento più riposato."}},
+{icon:"🔭",name:"Esplora",run(){s.values[3]=clamp(s.values[3]+8);s.values[1]=clamp(s.values[1]-8);let items=["una pietra luminosa","un fiore blu","una piccola conchiglia"];let item=items[Math.floor(Math.random()*items.length)];remember("Ho trovato "+item+".");return "Ho trovato "+item+" durante l’esplorazione!"}},
+{icon:"💬",name:"Parla",run(){s.values[2]=clamp(s.values[2]+(s.values[2]<45?2:3));remember("Abbiamo parlato con calma.");return s.values[2]<45?"Mi piace quando resti qui con me.":"Mi piace stare con te."}},
+{icon:"📖",name:"Ricorda",run(){let e=s.events.find(e=>e.txt.includes("lungo riposo"))||s.events[Math.min(2,s.events.length-1)];return e?"Ricordo: "+e.txt:"Sto ancora creando i miei primi ricordi."}}
+];
+function act(i){tick();selected=i;say(acts[i].run());s.cared=now();s.absenceLogged=false;highlight();render();}
+function highlight(){Array.from($("actions").children).forEach((b,i)=>b.classList.toggle("active",i===selected));}
+acts.forEach((a,i)=>{let b=document.createElement("button");b.className="action";let sp=document.createElement("span");sp.textContent=a.icon;b.append(sp,document.createTextNode(a.name));b.onclick=()=>act(i);$("actions").append(b);});
+$("prev").onclick=()=>{selected=(selected+acts.length-1)%acts.length;highlight();say("Selezionato: "+acts[selected].name);};
+$("next").onclick=()=>{selected=(selected+1)%acts.length;highlight();say("Selezionato: "+acts[selected].name);};$("select").onclick=()=>act(selected);
+document.querySelectorAll("[data-tab]").forEach(b=>b.onclick=()=>{["diary","friend","settings"].forEach(id=>$(id).hidden=id!==b.dataset.tab);document.querySelectorAll("[data-tab]").forEach(x=>x.classList.toggle("active",x===b));});
+$("export").onclick=()=>{$("code").value="M1."+btoa(unescape(encodeURIComponent(JSON.stringify({id:s.id,name:s.name}))));$("code").select();say("Copia il codice e condividilo con un amico.");};
+$("meet").onclick=()=>{try{let c=$("code").value.trim();if(!c.startsWith("M1."))throw Error();let f=JSON.parse(decodeURIComponent(escape(atob(c.slice(3)))));if(typeof f.id!=="string"||f.id.length>120||!f.id||typeof f.name!=="string"||!f.name.trim()||f.id===s.id)throw Error();tick();let key="f_"+f.id;let old=s.friends[key];let name=f.name.slice(0,24);s.friends[key]={name,count:old?old.count+1:1};s.values[3]=clamp(s.values[3]+4);remember("Ho incontrato "+name+".");say("Ho incontrato "+name+"!");render();}catch(e){say("Codice non valido oppure è il codice della stessa creatura.");}};
+function advance(d){tick();s.offset+=d*DAY;tick();say("Sono passati "+d+" giorni simulati. Controlla la fiducia nel pannello.");render();}
+$("day").onclick=()=>advance(1);$("week").onclick=()=>advance(7);
+$("rename").value=s.name;$("saveName").onclick=()=>{let n=$("rename").value.trim();if(!n)return;s.name=n.slice(0,24);remember("Ora mi chiamo "+s.name+".");say("Nuovo nome salvato.");render();};
+$("reset").onclick=()=>{if(confirm("Eliminare tutti i ricordi locali e ricominciare?")){s=fresh();$("rename").value=s.name;say("Una nuova creatura è nata.");render();}};
+tick();highlight();render();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){tick();render();}});
+setInterval(()=>{tick();render();},60000);
+})();
+</script></body></html>
